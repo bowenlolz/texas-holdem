@@ -110,12 +110,6 @@ footer{background:#17181a;padding:7px 10px max(9px,env(safe-area-inset-bottom));
 #total small{margin-left:.5em;font-size:14px;font-weight:500;color:var(--mute);white-space:nowrap}
 #stats table{width:100%;border-collapse:collapse;margin:0 0 12px;font-size:15px;font-variant-numeric:tabular-nums}#stats :is(th,td){padding:7px 2px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}#stats :is(th,td):first-child{text-align:left}#stats thead th{border:0;color:var(--mute);font-weight:500;font-size:14px}
 .up{color:#7ed67a}.down{color:#ff8d95}
-#nx #breview{flex:0 0 auto;min-height:58px;padding:0 16px}
-#replay{max-height:62vh;overflow:auto;margin-bottom:12px;padding:0 10px 4px 4px}#replay p{margin:0 0 4px}
-#replay h3{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin:12px 0 4px;padding-top:10px;border-top:1px solid var(--line);font-size:16px;line-height:1.3;color:var(--gold)}
-#replay h3 small{margin-left:auto;font-size:14px;font-weight:500;color:var(--mute)}#replay .cs{display:flex;gap:3px;--w:33px}
-#replay .st{display:flex;justify-content:space-between;gap:12px;padding:2px 0;font-size:15px}#replay .st span+span{text-align:right}#replay .i0>:first-child{color:#ff9d33;font-weight:700}
-#replay .sd{display:flex;align-items:center;gap:10px;padding:5px 0}#replay .sd>div:last-child{line-height:1.35}#replay .sd small{display:block;font-size:14px;color:var(--mute)}
 [hidden]{display:none!important}
 @media(min-width:900px) and (min-height:501px){
 #app{grid-template-rows:auto minmax(0,1fr)}
@@ -161,7 +155,7 @@ fieldset{border:0;margin:0 0 12px;padding:0}legend{font-weight:700;padding:0 0 5
 header{grid-column:1/3;flex-wrap:nowrap;padding:0 6px;gap:2px 8px}#info{text-align:left}nav{flex:none}nav button{flex:none;padding:0 6px;min-height:38px}
 footer{min-height:0;padding:6px 8px max(6px,env(safe-area-inset-bottom));align-content:center;border-left:1px solid #000}
 #size{flex-wrap:wrap}#size button{flex:1 1 40px;min-height:42px}#amt{height:42px}#range{height:42px}
-#go,#pre,#nx{flex-direction:column;align-items:stretch}#go button,#pre button,#nx #bnext,#nx #breview{flex:none;min-height:50px}#go small{display:inline-block;margin-left:.45em}
+#go,#pre,#nx{flex-direction:column;align-items:stretch}#go button,#pre button,#nx #bnext{flex:none;min-height:50px}#go small{display:inline-block;margin-left:.45em}
 #home>div{width:min(720px,100%);grid-template-columns:1fr 1fr;align-items:center;gap:8px 32px}#menu{grid-column:2;grid-row:1/4}#fan{align-self:end}#home h2{align-self:start}#purse{align-self:start}
 }
 html{-webkit-text-size-adjust:100%;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
@@ -193,7 +187,7 @@ input{-webkit-user-select:text;user-select:text}label,summary{touch-action:manip
 <footer id="foot">
 <div id="ctl" hidden><div class="row" id="size"><button id="z33">33%</button><button id="z50">50%</button><button id="z75">75%</button><button id="z100">100%</button><input id="amt" inputmode="decimal" autocomplete="off" aria-label="加注金額"><input id="range" type="range" aria-label="加注金額滑桿"></div>
 <div class="row" id="go"><button id="bfold">棄牌</button><button id="bcall"></button><button id="braise"></button></div></div>
-<div class="row" id="nx" hidden><button id="breview">回顧</button><button id="bnext"></button></div>
+<div class="row" id="nx" hidden><button id="bnext"></button></div>
 <p id="wait"></p>
 <div class="row" id="pre" hidden><button id="pfold" aria-pressed="false"></button><button id="pcheck" aria-pressed="false"></button></div>
 </footer></div>
@@ -202,7 +196,7 @@ input{-webkit-user-select:text;user-select:text}label,summary{touch-action:manip
 <p>用自己的 2 張手牌加上桌面 5 張公共牌，湊出最大的 5 張牌。每發一輪牌就下注一次，跟不下去就棄牌。贏光所有對手的籌碼就獲勝，盲注每隔幾手升一級，節奏可在設定選快速（4 手）、標準（8 手）或慢速（12 手），牌桌右上角會倒數，並顯示下一級的盲注。</p>
 <p>錦標賽每桌 9 人，其他桌會同時打牌。有人淘汰就從別桌補位，人少了就併桌，最後 9 人進決賽桌，留到最後就是冠軍。從盲注 75/150 起，每手發牌前每人都要先付前注，約大盲的八分之一，直接進底池；盲注後面括號裡的數字就是前注。上方會顯示剩餘人數和你目前的籌碼排名。</p>
 <p>報名費全數進獎池，由前幾名分走，點牌桌左上角可看獎金表。遊戲幣只在這個遊戲裡使用，沒有金錢價值；不夠付報名費時會免費補到 10,000。</p>
-<p>鍵盤：F 棄牌，C 過牌或跟注，R 加注，左右鍵調整金額，M 開關音效，滑桿拉到底就是全下，空白鍵進下一手，H 回顧上一手。</p>
+<p>鍵盤：F 棄牌，C 過牌或跟注，R 加注，左右鍵調整金額，M 開關音效，滑桿拉到底就是全下，空白鍵進下一手。</p>
 <p>按左上角的「大廳」會暫停並存下牌局，之後可以從大廳繼續。手機直放、橫放都能玩。</p>
 <p>還沒輪到你時，可以先勾「過牌或棄牌」或「過牌」，輪到你就自動執行，再按一次取消。勾了「過牌」後如果有人下注，勾選會自動取消，由你重新決定；「過牌或棄牌」則會直接棄牌。已經有人下注時，「過牌」會換成「跟注」並寫明金額，只跟這個數字，有人再加注就自動取消。每發一輪新牌，勾選都會清除。鍵盤一樣用 F 和 C。</p>
 <h2>對手</h2><p>每開新的一局，每位對手的習性都會重新隨機決定，名字和長相看不出打法，要靠你自己觀察。同一局裡習性不變。</p>
@@ -210,8 +204,7 @@ input{-webkit-user-select:text;user-select:text}label,summary{touch-action:manip
 <p>選職業時，同桌對手都是職業強度；錦標賽其他桌為了不拖慢遊戲，會以高手強度進行，選手換到你這桌後就改用職業打法。</p>
 <p>頭像左上角的數字是入池率：主動花籌碼看牌的比例。數字越高，玩的牌越雜。</p>
 <h2>牌型，由大到小</h2><div id="ranks"></div><p></p><button data-x>關閉</button></dialog>
-<dialog id="dlog"><h2>牌局紀錄</h2><div id="loglist"></div><div class="row"><button data-x>關閉</button><button id="blast">回顧上一手</button></div></dialog>
-<dialog id="dreplay"><h2 id="rtitle"></h2><div id="replay" tabindex="0"></div><button data-x>關閉</button></dialog>
+<dialog id="dlog"><h2>牌局紀錄</h2><div id="loglist"></div><button data-x>關閉</button></dialog>
 <dialog id="dstat"><h2>生涯戰績</h2><div id="stats"></div><button data-x>關閉</button></dialog>
 <dialog id="dprize"><h2>獎金分配</h2><p id="payinfo"></p><div id="paylist"></div><button data-x>關閉</button></dialog>
 <dialog id="dset"><h2>牌局設定</h2><div id="looks"></div><div id="fields"></div><p id="feeinfo"></p>
@@ -323,7 +316,7 @@ function settle() {
   g.log.push(`# 你得到第 ${f.place} 名${f.won ? `，獎金 ${fmt(f.won)} 遊戲幣` : '，沒有獎金'}`);
 }
 // 籌碼以大盲數或實際數字顯示
-const inBB = (n, bb = g.bb) => String(+(n / bb).toFixed(n < bb * 100 ? 1 : 0)), money = (n, bb) => opt.unit === 'bb' ? inBB(n, bb) + ' BB' : fmt(n);
+const inBB = n => String(+(n / g.bb).toFixed(n < g.bb * 100 ? 1 : 0)), money = n => opt.unit === 'bb' ? inBB(n) + ' BB' : fmt(n);
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ g, opt })); } catch {} };
 function fresh() {
   if (g?.field?.prize && !g.field.place) record(g.field, 0); // 中途放棄
@@ -332,8 +325,7 @@ function fresh() {
   else while (ids.length > n) ids.splice(Math.floor(Math.random() * ids.length), 1);
   const table = (list, first) => { const t = P.newGame([...first, ...list.map(i => who(i).name)], chips); list.forEach((id, i) => t.players[i + first.length].who = id); return t; };
   const mine = ids.slice(0, tour ? 8 : n);
-  const prev = g?.prev;
-  g = table(mine, ['你']); g.prev = prev; g.who = mine; g.level = opt.cfg.level; g.habit = newHabit(); g.per = opt.cfg.per; g.start = chips;
+  g = table(mine, ['你']); g.who = mine; g.level = opt.cfg.level; g.habit = newHabit(); g.per = opt.cfg.per; g.start = chips;
   if (tour) {
     const fee = opt.cfg.fee; if (opt.bank < fee) opt.bank = BANK;
     opt.bank -= fee; g.field = { size: n + 1, fee, prize: prizes(n + 1, fee), tables: [] };
@@ -350,44 +342,11 @@ function style(id) {
 }
 const newHabit = () => Math.floor(Math.random() * 2 ** 31);
 const short = n => n >= 1000 ? n / 1000 + 'K' : n, blinds = l => `${short(l.sb)}/${short(l.bb)}${l.ante ? ` (${short(l.ante)})` : ''}`;
-// 手牌回顧：g.rec 是進行中的這手，打完後整理成 g.prev；只留下亮過的牌和自己的牌
-const STREET = { preflop: 0, flop: 1, turn: 2, river: 3 };
-function startRecord() {
-  g.rec = { hand: g.hand, sb: g.sb, bb: g.bb, ante: g.ante, names: g.players.map(p => p.name), start: g.players.map(p => p.chips + p.total), pots: [P.pot(g)],
-    steps: g.players.map((p, i) => ({ s: 0, i, v: p.last, a: p.bet })).filter(x => x.a).sort((a, b) => (a.v === '大盲') - (b.v === '大盲')) };
-}
-function endRecord() {
-  const { rec } = g;
-  if (!rec || g.phase !== 'done') return;
-  const won = g.players.map((_, i) => g.results.reduce((t, w) => t + (w.i === i ? w.amount : 0), 0));
-  g.prev = { ...rec, board: g.board, pot: g.finalPot, won, net: g.players[0].chips - rec.start[0], showdown: g.showdown, best: g.results.flatMap(w => w.five),
-    shown: g.players.map((p, i) => ({ i, cards: p.cards, folded: p.folded, name: g.showdown && !p.folded ? P.handName(P.score([...p.cards, ...g.board])) : '' })).filter(p => p.cards.length && (!p.i || g.showdown && !p.folded)) };
-  g.rec = null;
-}
-function openReplay() {
-  const h = g.prev; if (!h) return;
-  const m = n => money(n, h.bb), who = i => i ? h.names[i] : '你', cs = (list, f = () => '') => `<div class="cs">${list.map(c => cardHTML(c, f(c))).join('')}</div>`;
-  $('rtitle').textContent = `第 ${h.hand} 手回顧`;
-  const sign = h.net > 0 ? '+' : h.net < 0 ? '−' : '';
-  let out = `<p>盲注 ${h.sb}/${h.bb}${h.ante ? `，每人前注 ${h.ante}` : ''}。你這手 <b class="${h.net > 0 ? 'up' : h.net < 0 ? 'down' : ''}">${sign}${m(Math.abs(h.net))}</b></p>`;
-  ['翻牌前', '翻牌', '轉牌', '河牌'].forEach((t, s) => {
-    if (s && h.board.length < s + 2) return;
-    const cards = s ? h.board.slice(s === 1 ? 0 : s + 1, s + 2) : h.shown.find(p => !p.i)?.cards || [], steps = h.steps.filter(x => x.s === s);
-    out += `<h3>${t}${cs(cards)}<small>${s ? `底池 ${m(h.pots[s])}` : '你的手牌'}</small></h3>` + (steps.map(x => `<div class="st i${x.i}"><span>${who(x.i)}</span><span>${x.v}${x.a ? ` ${m(x.a)}` : ''}</span></div>`).join('') || '<p>已經全下，沒有再下注</p>');
-  });
-  const mark = c => h.showdown ? (h.best.includes(c) ? 'best' : 'dim') : '';
-  out += `<h3>${h.showdown ? '亮牌' : '結果'}${h.showdown ? cs(h.board, mark) : ''}<small>底池 ${m(h.pot)}</small></h3>`;
-  out += h.showdown ? h.shown.filter(p => !p.folded).sort((a, b) => h.won[b.i] - h.won[a.i]).map(p => `<div class="sd i${p.i}">${cs(p.cards, mark)}<div>${who(p.i)}${h.won[p.i] ? `　<b class="up">贏得 ${m(h.won[p.i])}</b>` : ''}<small>${p.name}</small></div></div>`).join('')
-    : h.won.map((w, i) => w ? `<p>其他人都棄牌，${who(i)}贏得 <b class="up">${m(w)}</b>${i ? '，沒有亮牌' : ''}</p>` : '').join('');
-  $('replay').innerHTML = out;
-  $('dlog').close(); $('dreplay').showModal(); $('replay').scrollTop = 0;
-}
 function deal() {
   g.antes = !!g.field;
   // 所有人都看得到的賽況，電腦用來判斷獎金壓力
   if (g.field) { const left = P.left(g); g.tour = { left, paid: g.field.prize?.length || 0, avg: g.field.size * g.start / left }; }
   if (!P.startHand(g)) return false;
-  startRecord();
   // 升盲提示；併桌、進圈等消息優先
   const was = P.level(Math.max(1, g.hand - 1), g.antes, g.per);
   if (g.bb !== was.bb) {
@@ -424,10 +383,8 @@ function tally() {
 }
 function doAct(type, to) {
   if (g.phase === 'preflop' && (type === 'raise' || type === 'call' && P.legal(g).toCall)) g.vh[g.toAct] = 1;
-  const i = g.toAct, p = g.players[i], s = STREET[g.phase], due = P.legal(g).toCall;
+  const p = g.players[g.toAct];
   P.act(g, type, to);
-  const v = p.last.split(' ')[0];
-  g.rec?.steps.push({ s, i, v, a: v === '跟注' ? due : /加注|下注|全下/.test(v) ? p.bet : 0 });
   if (p.last === '過牌') SND.check(); else if (p.folded) SND.fold(); else SND.chip(p.allin ? 9 : /跟注/.test(p.last) ? 3 : 5);
 }
 // 依對手人數建立座位
@@ -661,7 +618,7 @@ function render() {
     slot = text; put($('pcheck'), text);
     $('pfold').setAttribute('aria-pressed', pre === 'fold'); $('pcheck').setAttribute('aria-pressed', pre === 'check' || pre === 'call');
   } else slot = '';
-  $('ctl').hidden = !my; $('nx').hidden = !done; $('breview').hidden = !g.prev; $('wait').hidden = my || done; $('foot').className = my || done ? '' : 'idle';
+  $('ctl').hidden = !my; $('nx').hidden = !done; $('wait').hidden = my || done; $('foot').className = my || done ? '' : 'idle';
   if (my) {
     const L = P.legal(g), key = [g.hand, g.phase, g.raises].join();
     if (key !== shownTurn) { shownTurn = key; amount = L.min; }
@@ -708,11 +665,11 @@ function loop() {
   checkPre();
   const f = (opt.fast ? .3 : 1) * (g.players[0].folded ? .5 : 1);
   think = Math.round((700 + Math.random() * 700) * f);
-  settle(); endRecord(); clearTimeout(timer); const wait = animate(render); save();
+  settle(); clearTimeout(timer); const wait = animate(render); save();
   if (g.toAct === 0 && pre) timer = setTimeout(() => { const type = pre === 'fold' && P.legal(g).toCall ? 'fold' : 'call'; pre = null; play(type); }, 400 * f);
   if (g.phase === 'done' || g.toAct === 0) return;
   if (g.toAct > 0) timer = setTimeout(() => { doAct(...P.decide(g, style(g.who[g.toAct - 1]), Math.random, g.level)); loop(); }, think + wait);
-  else timer = setTimeout(() => { P.advance(g); if (g.rec && g.phase !== 'done') g.rec.pots[STREET[g.phase]] = P.pot(g); loop(); }, (g.reveal ? 1300 : 750) * f);
+  else timer = setTimeout(() => { P.advance(g); loop(); }, (g.reveal ? 1300 : 750) * f);
 }
 const play = (type, to) => { if (g.toAct !== 0) return; const L = P.legal(g); if (type === 'fold' && !L.toCall || type === 'raise' && !L.canRaise) return; doAct(type, to); loop(); };
 function nextHand() {
@@ -734,9 +691,8 @@ on('bodds', () => { opt.odds = !opt.odds; render(); save(); });
 on('bsnd', () => { opt.sound = !opt.sound; render(); save(); if (opt.sound) SND.chip(3); });
 on('bfast', () => { opt.fast = !opt.fast; loop(); });
 on('bhelp', () => { $('dhelp').showModal(); $('dhelp').scrollTop = 0; });
-on('breview', openReplay); on('blast', openReplay);
 on('bstat', () => { $('stats').innerHTML = showStats(); $('dstat').showModal(); $('dstat').scrollTop = 0; });
-on('blog', () => { $('blast').disabled = !g.prev; $('loglist').innerHTML = g.log.map(t => t[0] === '#' ? `<b>${t.slice(2)}</b>` : `<div>${t}</div>`).join(''); $('dlog').showModal(); $('loglist').scrollTop = 1e6; });
+on('blog', () => { $('loglist').innerHTML = g.log.map(t => t[0] === '#' ? `<b>${t.slice(2)}</b>` : `<div>${t}</div>`).join(''); $('dlog').showModal(); $('loglist').scrollTop = 1e6; });
 $('looks').onchange = e => { opt[e.target.name] = e.target.value; applyLooks(); if (g) render(); save(); };
 on('bprize', () => {
   const { size, fee, prize, place } = g.field, now = place || standing();
@@ -757,7 +713,7 @@ document.querySelectorAll('[data-x]').forEach(b => b.onclick = () => b.closest('
 addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey || e.repeat && !e.key.startsWith('Arrow') || e.target.id === 'amt' || !$('home').hidden || document.querySelector('dialog[open]')) return;
   const k = e.key.toLowerCase();
-  if (k === 'm') $('bsnd').click(); else if (k === 'h') openReplay(); else if (k === 'f') $('pre').hidden ? press('fold') : setPre('fold'); else if (k === 'c') $('pre').hidden ? press('call') : setPre('match'); else if (k === 'r') press('raise', amount);
+  if (k === 'm') $('bsnd').click(); else if (k === 'f') $('pre').hidden ? press('fold') : setPre('fold'); else if (k === 'c') $('pre').hidden ? press('call') : setPre('match'); else if (k === 'r') press('raise', amount);
   else if ((k === 'arrowleft' || k === 'arrowright') && g.toAct === 0 && P.legal(g).canRaise) { e.preventDefault(); setAmount(amount + (k === 'arrowleft' ? -g.bb : g.bb)); }
   else if (k === ' ' && g.phase === 'done' && e.target.tagName !== 'BUTTON') { e.preventDefault(); nextHand(); }
 });
@@ -790,7 +746,7 @@ function start(d) {
       g.players.forEach((p, i) => { if (i) p.name = WHO[i - 1].name; });
       g.log = g.log.map(t => old.reduce((s, o, i) => i ? s.replaceAll(o, WHO[i - 1].name) : s, t));
     }
-    g.habit ??= newHabit();
+    g.habit ??= newHabit(); delete g.prev; delete g.rec; // 舊版的回顧資料
     if (!g.vp) tally();
     seat(); render();
   }
