@@ -20,7 +20,7 @@ button:hover{filter:brightness(1.18)}button:active{transform:translateY(1px)}but
 header{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;padding:2px 12px;background:#1a1b1d;border-bottom:1px solid #000;z-index:6}
 h1{font-size:16px;font-weight:700;line-height:1.2;margin:0}
 #info{font-size:14px;flex:1;white-space:nowrap;color:var(--mute)}
-nav{display:flex;gap:2px}nav button{font-size:14px;padding:0 12px;min-height:40px;background:none;border:0;color:#d5d7dc}
+#bmenu{display:none}nav{display:flex;gap:2px}nav button{font-size:14px;padding:0 12px;min-height:40px;background:none;border:0;color:#d5d7dc}
 nav [aria-pressed]::before{content:"";display:inline-block;width:11px;height:11px;margin-right:6px;border-radius:50%;background:#0b0c0d;border:2px solid #6d7078;vertical-align:-1px}
 nav [aria-pressed=true]{color:var(--gold)}nav [aria-pressed=true]::before{background:var(--gold);border-color:#7d6526}
 
@@ -54,6 +54,7 @@ nav [aria-pressed=true]{color:var(--gold)}nav [aria-pressed=true]::before{backgr
 .hole{position:absolute;z-index:2;left:50%;top:1.5em;transform:translateX(-50%);display:flex;--w:4.7em}
 .hole .card{transform:rotate(-3deg)}.hole .card+.card{margin-left:-.5em;transform:rotate(3deg)}
 .open .hole{--w:5em;top:.2em}.open .hole .card+.card{margin-left:-.9em}
+.nine.tall .seat:not(.me) .hole{--w:4em;top:1.9em}.nine.tall .seat.open:not(.me) .hole{--w:3.7em;top:1.2em}
 .me .hole{--w:5.7em;top:-.7em}.me .hole .card+.card{margin-left:-1.5em}
 .card{position:relative;flex:none;overflow:hidden;width:var(--w);height:calc(var(--w)*1.42);border-radius:calc(var(--w)*.08);background:var(--k);color:#fff;box-shadow:0 .1em .4em #000a,inset 0 0 0 1px #ffffff30;font-family:var(--num);font-weight:800}
 .k0{--k:linear-gradient(#25a03c,#0f7526)}.k1{--k:linear-gradient(#2f66c4,#1a4593)}.k2{--k:linear-gradient(#b8252f,#86131c)}.k3{--k:linear-gradient(#3b3d42,#1b1c1f)}
@@ -120,7 +121,12 @@ footer{position:absolute;right:12px;bottom:10px;width:min(420px,calc(50% - 90px)
 #info{word-spacing:-.05em}
 @media(max-width:899px){#info{font-size:13px;letter-spacing:-.02em}nav button{padding:0 6px}}
 @media(max-width:380px){#clock,#bprize{font-size:12px}#clock b{font-size:12.5px;letter-spacing:-.02em}#clock{right:2px;padding:2px 3px}}
-@media(max-width:710px){#info{text-align:right}nav{flex-basis:100%}nav button{flex:1 1 auto;padding:0 2px;min-height:38px;white-space:nowrap}nav [aria-pressed]::before{margin-right:4px}}
+@media(max-width:710px) and (orientation:portrait){
+header{position:relative;flex-wrap:nowrap;padding:2px 6px;gap:2px 8px}#info{text-align:center;min-width:0;overflow:hidden}
+#bmenu{display:block;padding:0 12px;min-height:40px;font-size:15px}
+nav{display:none;position:absolute;right:6px;top:calc(100% + 4px);width:168px;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--panel);box-shadow:0 10px 28px #000c}
+nav.show{display:grid}nav button{min-height:46px;padding:0 12px;font-size:16px;text-align:left;white-space:nowrap}nav [aria-pressed]::before{margin-right:9px}nav #blog{border-top:1px solid var(--line);border-radius:0}
+}
 
 dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;width:min(520px,calc(100% - 24px));max-height:90%;padding:16px 18px;overflow:auto}
 dialog::backdrop{background:#000b}
@@ -128,7 +134,8 @@ dialog h2{font-size:20px;font-weight:900;margin:0 0 8px;line-height:1.25}dialog 
 .hr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-weight:700}
 .hr div{display:flex;gap:3px;--w:33px}
 #loglist{font-size:15px;max-height:52vh;overflow:auto;margin-bottom:12px}#loglist b{display:block;margin-top:10px;color:var(--gold)}
-fieldset{border:0;margin:0 0 12px;padding:0}legend{font-weight:700;padding:0 0 5px}
+#dset{padding:0;overflow:hidden}#dset[open]{display:flex;flex-direction:column}#dset h2{padding:14px 18px 0}#fields{flex:1;min-height:0;overflow:auto;padding:0 18px}#dfoot{padding:10px 18px 14px;border-top:1px solid var(--line)}#dfoot p{margin:0 0 8px;font-size:14px;line-height:1.4}#dfoot p:first-child{margin:0 0 2px}#dfoot .row{margin-top:8px}
+fieldset[hidden]{display:none}fieldset{border:0;margin:0 0 12px;padding:0}legend{font-weight:700;padding:0 0 5px}
 .seg{display:flex;gap:6px}.seg+legend{padding-top:10px}.seg label{flex:1;position:relative;cursor:pointer}
 .seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .seg span{display:grid;place-items:center;min-height:44px;padding:4px;border:1px solid var(--line);border-radius:4px;background:#2b2c30;font-weight:700;text-align:center;line-height:1.25}
@@ -160,6 +167,7 @@ footer>.row,#ctl{flex:1;min-width:0}footer button,#go button,#pre button,#nx but
 #pre{margin:0}#wait{flex:0 0 28%}#nx,#sk{max-width:460px;margin:0 auto}
 .flat .bar{bottom:0}.flat #msg{transform:translate(-50%,-100%);max-width:64%}.flat #msg.run{display:none}.flat:has(#msg:not(:empty,.run)) #pot{visibility:hidden}
 .flat #mine{left:calc(100% + 6px);top:auto;bottom:6px;transform:none;text-align:left}.flat #mine span{display:block;margin:0}
+#dset{width:min(700px,calc(100% - 24px));max-height:calc(100% - 12px)}#dset h2{padding-top:8px;font-size:18px;margin-bottom:4px}#fields{columns:2;column-gap:20px}#fields fieldset{break-inside:avoid;margin-bottom:8px}#fields legend{padding-bottom:3px}#dfoot{padding:6px 18px 8px;display:grid;grid-template-columns:1fr minmax(280px,44%);gap:0 14px;align-items:center}#dfoot p,#dfoot p:first-child{grid-column:1;margin:0;font-size:13px}#dfoot .row{grid-column:2;grid-row:1/3;margin:0}
 #home>div{width:min(720px,100%);grid-template-columns:1fr 1fr;align-items:center;gap:8px 32px}#menu{grid-column:2;grid-row:1/4}#fan{align-self:end}#home h2{align-self:start}#purse{align-self:start}
 }
 html{-webkit-text-size-adjust:100%;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
@@ -178,11 +186,12 @@ input{-webkit-user-select:text;user-select:text}label,summary{touch-action:manip
 <symbol id="s3" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.500C17 7 22 10 22 14.500a4.700 4.700 0 0 1-8.700 2.300Q13.500 20.500 16 22.500H8q2.500-2 2.700-5.700A4.700 4.700 0 0 1 2 14.500C2 10 7 7 12 1.500"/></symbol>
 </svg>
 <section id="home" aria-label="大廳"><div><div id="fan" aria-hidden="true"></div><h2>德州撲克</h2>
-<div id="menu"><button id="bcont" class="main"></button><button id="bnew">開新牌局</button><div class="row"><button id="bstat2">戰績</button><button id="bhelp2">規則</button></div></div>
+<div id="menu"><button id="bcont" class="main"></button><button id="bnew">開新牌局</button><div class="row"><button id="bstat2">戰績</button><button id="bhelp2">規則</button><button id="blook2">外觀</button></div></div>
 <p id="purse"></p></div></section>
 <div id="app" inert>
 <header><button id="bhome" aria-label="回大廳">‹ 大廳</button><span id="info"></span>
-<nav><button id="bodds" aria-pressed="false">勝率</button><button id="bfast" aria-pressed="false">快速</button><button id="bsnd" aria-pressed="true">音效</button><button id="blog">紀錄</button><button id="bstat">戰績</button><button id="bhelp">規則</button><button id="bset">設定</button></nav></header>
+<button id="bmenu" aria-expanded="false" aria-controls="nav">選單</button>
+<nav id="nav"><button id="bodds" aria-pressed="false">勝率</button><button id="bfast" aria-pressed="false">快速</button><button id="bsnd" aria-pressed="true">音效</button><button id="blog">紀錄</button><button id="bstat">戰績</button><button id="bhelp">規則</button><button id="bset">外觀</button></nav></header>
 <main id="stage">
 <div id="table"></div><div id="mark">無限注德州撲克</div>
 <div id="mid"><div id="pot"></div><div id="board"></div></div><div id="under"></div>
@@ -198,22 +207,23 @@ input{-webkit-user-select:text;user-select:text}label,summary{touch-action:manip
 </footer></div>
 
 <dialog id="dhelp"><h2>怎麼玩</h2>
-<p>用自己的 2 張手牌加上桌面 5 張公共牌，湊出最大的 5 張牌。每發一輪牌就下注一次，跟不下去就棄牌。贏光所有對手的籌碼就獲勝，盲注每隔幾手升一級，節奏可在設定選快速（4 手）、標準（8 手）或慢速（12 手），牌桌右上角會倒數，並顯示下一級的盲注。</p>
+<p>用自己的 2 張手牌加上桌面 5 張公共牌，湊出最大的 5 張牌。每發一輪牌就下注一次，跟不下去就棄牌。贏光所有對手的籌碼就獲勝，盲注每隔幾手升一級，節奏可在開新牌局時選快速（4 手）、標準（8 手）或慢速（12 手），牌桌右上角會倒數，並顯示下一級的盲注。</p>
 <p>錦標賽每桌 9 人，其他桌會同時打牌。有人淘汰就從別桌補位，人少了就併桌，最後 9 人進決賽桌，留到最後就是冠軍。從盲注 75/150 起，每手發牌前每人都要先付前注，約大盲的八分之一，直接進底池；盲注後面括號裡的數字就是前注。上方會顯示剩餘人數和你目前的籌碼排名。</p>
 <p>報名費全數進獎池，由前幾名分走，點牌桌左上角可看獎金表。遊戲幣只在這個遊戲裡使用，沒有金錢價值；不夠付報名費時會免費補到 10,000。</p>
 <p>鍵盤：F 棄牌，C 過牌或跟注，R 加注，左右鍵調整金額，M 開關音效，滑桿拉到底就是全下，棄牌後按空白鍵跳到結果，打完後按空白鍵進下一手。</p>
-<p>按左上角的「大廳」會暫停並存下牌局，之後可以從大廳繼續。手機直放、橫放都能玩。</p>
+<p>按左上角的「大廳」會暫停並存下牌局，之後可以從大廳繼續，或開新牌局。手機直放、橫放都能玩。</p>
 <p>還沒輪到你時，可以先勾「過牌或棄牌」或「過牌」，輪到你就自動執行，再按一次取消。勾了「過牌」後如果有人下注，勾選會自動取消，由你重新決定；「過牌或棄牌」則會直接棄牌。已經有人下注時，「過牌」會換成「跟注」並寫明金額，只跟這個數字，有人再加注就自動取消。每發一輪新牌，勾選都會清除。鍵盤一樣用 F 和 C。</p>
 <h2>對手</h2><p>每開新的一局，每位對手的習性都會重新隨機決定，名字和長相看不出打法，要靠你自己觀察。同一局裡習性不變。</p>
-<p>設定裡有四種強度。新手常看錯牌力。普通和高手會看位置，籌碼少時多半不是全下就是棄牌，錦標賽接近進圈時會避免冒險。職業會從下注過程推測你可能的牌，計算每種下注的期望值，也會記住你在這一局常不常加注和下注。所有強度都只看公開資訊，不會偷看你的牌。</p>
+<p>開新牌局時有四種強度可選。新手常看錯牌力。普通和高手會看位置，籌碼少時多半不是全下就是棄牌，錦標賽接近進圈時會避免冒險。職業會從下注過程推測你可能的牌，計算每種下注的期望值，也會記住你在這一局常不常加注和下注。所有強度都只看公開資訊，不會偷看你的牌。</p>
 <p>選職業時，同桌對手都是職業強度；錦標賽其他桌為了不拖慢遊戲，會以高手強度進行，選手換到你這桌後就改用職業打法。</p>
 <p>頭像左上角的數字是入池率：主動花籌碼看牌的比例。數字越高，玩的牌越雜。</p>
 <h2>牌型，由大到小</h2><div id="ranks"></div><p></p><button data-x>關閉</button></dialog>
 <dialog id="dlog"><h2>牌局紀錄</h2><div id="loglist"></div><button data-x>關閉</button></dialog>
 <dialog id="dstat"><h2>生涯戰績</h2><div id="stats"></div><button data-x>關閉</button></dialog>
 <dialog id="dprize"><h2>獎金分配</h2><p id="payinfo"></p><div id="paylist"></div><button data-x>關閉</button></dialog>
-<dialog id="dset"><h2>牌局設定</h2><div id="looks"></div><div id="fields"></div><p id="feeinfo"></p>
-<p>桌面、牌面和籌碼顯示立即生效。人數、籌碼、節奏、報名費和強度要開始新局才會套用，目前的進度會清除，已付的報名費不退。</p><div class="row"><button data-x>繼續目前牌局</button><button id="yset" class="yes">開始新局</button></div></dialog>
+<dialog id="dset"><h2>開新牌局</h2><div id="fields"></div>
+<div id="dfoot"><p id="feeinfo"></p><p id="newnote">目前的牌局會清除，已付的報名費不退。</p><div class="row"><button data-x>返回</button><button id="yset" class="yes">開始新局</button></div></div></dialog>
+<dialog id="dlook"><h2>外觀</h2><div id="looks"></div><p>選了立即生效，不影響牌局。</p><button data-x>關閉</button></dialog>
 
 <script src="engine.js"></script>
 <script src="pro.js"></script>
@@ -307,7 +317,7 @@ function showStats() {
   const rows = Object.entries(opt.stats).map(([size, s]) => ({ size: +size, ...s })).sort((a, b) => a.size - b.size), sum = k => rows.reduce((t, r) => t + r[k], 0);
   const rate = r => Math.round(r.cash / r.n * 100) + '%', net = v => `<span class="${v > 0 ? 'up' : v < 0 ? 'down' : ''}">${v > 0 ? '+' : v < 0 ? '−' : ''}${fmt(Math.abs(v))}</span>`, rank = r => r.best === 1 ? '冠軍' : r.best ? `第 ${r.best} 名` : '無';
   const live = g?.field?.prize && !g?.field.place ? '<p>正在打的這場，結束後才會計入。</p>' : '';
-  if (!rows.length) return `<p>還沒有完成的錦標賽。到「設定」選 9、18、45 或 90 人賽，打完一場就會記在這裡。</p>${live}`;
+  if (!rows.length) return `<p>還沒有完成的錦標賽。到大廳按「開新牌局」，選 9、18、45 或 90 人賽，打完一場就會記在這裡。</p>${live}`;
   const all = { n: sum('n'), cash: sum('cash') }, top = rows.filter(r => r.best).sort((a, b) => a.best - b.best || b.size - a.size)[0];
   return `<dl id="total"><div><dt>參賽次數</dt><dd>${fmt(all.n)} 場</dd></div><div><dt>進圈率</dt><dd>${rate(all)}</dd></div><div><dt>最佳名次</dt><dd>${top ? `${rank(top)}<small>${top.size} 人賽</small>` : '無'}</dd></div><div><dt>淨賺遊戲幣</dt><dd>${net(sum('won') - sum('paid'))}</dd></div></dl>
 <table><thead><tr><th>賽事</th><th>場數</th><th>進圈率</th><th>最佳</th><th>淨賺</th></tr></thead><tbody>${rows.map(r => `<tr><td>${r.size} 人</td><td>${r.n}</td><td>${rate(r)}</td><td>${rank(r)}</td><td>${net(r.won - r.paid)}</td></tr>`).join('')}</tbody></table>
@@ -756,12 +766,20 @@ on('bprize', () => {
 function feeInfo() {
   const [n, fee] = ['n', 'fee'].map(k => +document.querySelector(`[name=${k}]:checked`).value), size = n + 1;
   const list = n > 5 && prizes(size, fee);
+  $('fee-500').closest('fieldset').hidden = n <= 5; // 一般牌局不收報名費，不必選
   $('feeinfo').textContent = `你有 ${fmt(opt.bank)} 遊戲幣。` + (list ? `${size} 人賽獎池 ${fmt(size * fee)}，前 ${list.length} 名有獎，冠軍 ${fmt(list[0])}。${opt.bank < fee ? '遊戲幣不夠，報名時會免費補到 10,000。' : ''}` : '一般牌局不收報名費。');
 }
 $('fields').onchange = feeInfo;
-const openSet = () => { for (const [k] of LOOKS) $(`${k}-${opt[k]}`).checked = true; for (const k in opt.cfg) $(`${k}-${opt.cfg[k]}`).checked = true; feeInfo(); $('dset').querySelector('[data-x]').textContent = !$('home').hidden ? '返回' : '繼續目前牌局'; $('dset').showModal(); $('dset').scrollTop = 0; };
-on('bset', openSet); on('bnew', openSet); on('bstat2', () => $('bstat').onclick()); on('bhelp2', () => $('bhelp').onclick());
+const openSet = () => { for (const k in opt.cfg) $(`${k}-${opt.cfg[k]}`).checked = true; feeInfo(); $('newnote').hidden = $('bcont').hidden; $('dset').showModal(); $('fields').scrollTop = 0; };
+const openLook = () => { for (const [k] of LOOKS) $(`${k}-${opt[k]}`).checked = true; $('dlook').showModal(); };
+on('bset', openLook); on('blook2', openLook); on('bnew', openSet); on('bstat2', () => $('bstat').onclick()); on('bhelp2', () => $('bhelp').onclick());
 on('yset', () => { for (const [k] of FIELDS) opt.cfg[k] = +document.querySelector(`[name=${k}]:checked`).value; $('dset').close(); showHome(false); fresh(); loop(); });
+// 手機直式的選單：開關類可連續切換，其他按下就收起；點到外面也收起
+const menu = open => { $('nav').classList.toggle('show', open); $('bmenu').setAttribute('aria-expanded', open); };
+on('bmenu', () => menu(!$('nav').classList.contains('show')));
+$('nav').addEventListener('click', e => { if (e.target.closest('button') && !e.target.hasAttribute('aria-pressed')) menu(false); });
+addEventListener('pointerdown', e => { if (!e.target.closest('#nav,#bmenu')) menu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
 document.querySelectorAll('[data-x]').forEach(b => b.onclick = () => b.closest('dialog').close());
 addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey || e.repeat && !e.key.startsWith('Arrow') || e.target.id === 'amt' || !$('home').hidden || document.querySelector('dialog[open]')) return;
