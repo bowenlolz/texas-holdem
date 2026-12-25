@@ -100,6 +100,7 @@ footer{background:#17181a;padding:7px 10px max(9px,env(safe-area-inset-bottom));
 #pre [aria-pressed=true]{border-color:var(--gold);color:var(--gold)}#pre [aria-pressed=true]::before{border-color:var(--gold);background:var(--gold);box-shadow:inset 0 0 0 2px #0b0c0d}
 #wait{text-align:center;margin:0;color:var(--mute);font-size:15px}
 #bnext small{display:block;font-size:15px}
+#bskip{min-height:58px;font-size:17px;font-weight:700;line-height:1.25}#bskip small{display:block;font-size:14px;font-weight:500;color:var(--mute)}
 #bprize{position:absolute;z-index:4;left:4px;top:6px;min-height:44px;padding:2px 4px;font-size:13px;line-height:1.35;background:#0b0c0dd9;border-color:#6d5a2a;color:var(--ink)}
 #bprize b{display:block;color:var(--gold);white-space:nowrap}#clock{position:absolute;z-index:4;right:4px;top:6px;min-height:44px;padding:2px 4px;border:1px solid var(--line);border-radius:4px;background:#0b0c0dd9;font-size:13px;line-height:1.35;font-weight:700;text-align:center;display:grid;align-content:center}
 #clock b{display:block;font:700 14px/1.3 var(--num);color:#c9ccd2;white-space:nowrap}#clock.soon{border-color:var(--gold)}#clock.soon span{color:var(--gold)}
@@ -147,15 +148,18 @@ fieldset{border:0;margin:0 0 12px;padding:0}legend{font-weight:700;padding:0 0 5
 #menu .main{min-height:64px;font-size:19px;border:2px solid #5a0f16;background:linear-gradient(#d2474f,#a8252f 50%,#8c1a24);box-shadow:inset 0 0 0 1px #ff9aa066,0 3px 8px #0007}
 #menu small{display:block;font-size:14px;font-weight:500;line-height:1.35}
 #purse{margin:0;text-align:center;font-size:15px;color:#e4efe4}
-/* 手機橫放：牌桌在左、按鈕在右 */
-@media(orientation:landscape) and (max-height:500px) and (max-width:720px){#app{grid-template-columns:minmax(0,1fr) 188px!important}}
+/* 手機橫放：牌桌佔滿寬度，按鈕在下方排成一列 */
 @media(orientation:landscape) and (max-height:500px){
 .seat{width:max(78px,9.4em)}.chips{height:1.5em}
-#app{min-height:0;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 212px}
-header{grid-column:1/3;flex-wrap:nowrap;padding:0 6px;gap:2px 8px}#info{text-align:left}nav{flex:none}nav button{flex:none;padding:0 6px;min-height:38px}
-footer{min-height:0;padding:6px 8px max(6px,env(safe-area-inset-bottom));align-content:center;border-left:1px solid #000}
-#size{flex-wrap:wrap}#size button{flex:1 1 40px;min-height:42px}#amt{height:42px}#range{height:42px}
-#go,#pre,#nx{flex-direction:column;align-items:stretch}#go button,#pre button,#nx #bnext{flex:none;min-height:50px}#go small{display:inline-block;margin-left:.45em}
+#app{min-height:0}
+header{flex-wrap:nowrap;padding:0 6px;gap:2px 8px}#info{text-align:left;min-width:0;overflow:hidden;white-space:nowrap}nav{flex:none}nav button{flex:none;padding:0 6px;min-height:36px}
+footer{min-height:0;padding:5px 8px max(5px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px}
+footer>.row,#ctl{flex:1;min-width:0}footer button,#go button,#pre button,#nx button,#sk button{min-height:46px}footer::before{content:"";height:46px;margin-right:-10px}
+#ctl:not([hidden]){display:flex;gap:10px}#size{flex:1 1 0;min-width:0;margin:0}#size button{width:38px}#amt{width:60px}#go{flex:0 0 50%}
+#go button{min-width:0;font-size:16px;line-height:1.15}#go small,#bnext small,#bskip small{font-size:13px;line-height:1.15}
+#pre{margin:0}#wait{flex:0 0 28%}#nx,#sk{max-width:460px;margin:0 auto}
+.flat .bar{bottom:0}.flat #msg{transform:translate(-50%,-100%);max-width:64%}.flat #msg.run{display:none}.flat:has(#msg:not(:empty,.run)) #pot{visibility:hidden}
+.flat #mine{left:calc(100% + 6px);top:auto;bottom:6px;transform:none;text-align:left}.flat #mine span{display:block;margin:0}
 #home>div{width:min(720px,100%);grid-template-columns:1fr 1fr;align-items:center;gap:8px 32px}#menu{grid-column:2;grid-row:1/4}#fan{align-self:end}#home h2{align-self:start}#purse{align-self:start}
 }
 html{-webkit-text-size-adjust:100%;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
@@ -188,6 +192,7 @@ input{-webkit-user-select:text;user-select:text}label,summary{touch-action:manip
 <div id="ctl" hidden><div class="row" id="size"><button id="z33">33%</button><button id="z50">50%</button><button id="z75">75%</button><button id="z100">100%</button><input id="amt" inputmode="decimal" autocomplete="off" aria-label="加注金額"><input id="range" type="range" aria-label="加注金額滑桿"></div>
 <div class="row" id="go"><button id="bfold">棄牌</button><button id="bcall"></button><button id="braise"></button></div></div>
 <div class="row" id="nx" hidden><button id="bnext"></button></div>
+<div class="row" id="sk" hidden><button id="bskip"></button></div>
 <p id="wait"></p>
 <div class="row" id="pre" hidden><button id="pfold" aria-pressed="false"></button><button id="pcheck" aria-pressed="false"></button></div>
 </footer></div>
@@ -196,7 +201,7 @@ input{-webkit-user-select:text;user-select:text}label,summary{touch-action:manip
 <p>用自己的 2 張手牌加上桌面 5 張公共牌，湊出最大的 5 張牌。每發一輪牌就下注一次，跟不下去就棄牌。贏光所有對手的籌碼就獲勝，盲注每隔幾手升一級，節奏可在設定選快速（4 手）、標準（8 手）或慢速（12 手），牌桌右上角會倒數，並顯示下一級的盲注。</p>
 <p>錦標賽每桌 9 人，其他桌會同時打牌。有人淘汰就從別桌補位，人少了就併桌，最後 9 人進決賽桌，留到最後就是冠軍。從盲注 75/150 起，每手發牌前每人都要先付前注，約大盲的八分之一，直接進底池；盲注後面括號裡的數字就是前注。上方會顯示剩餘人數和你目前的籌碼排名。</p>
 <p>報名費全數進獎池，由前幾名分走，點牌桌左上角可看獎金表。遊戲幣只在這個遊戲裡使用，沒有金錢價值；不夠付報名費時會免費補到 10,000。</p>
-<p>鍵盤：F 棄牌，C 過牌或跟注，R 加注，左右鍵調整金額，M 開關音效，滑桿拉到底就是全下，空白鍵進下一手。</p>
+<p>鍵盤：F 棄牌，C 過牌或跟注，R 加注，左右鍵調整金額，M 開關音效，滑桿拉到底就是全下，棄牌後按空白鍵跳到結果，打完後按空白鍵進下一手。</p>
 <p>按左上角的「大廳」會暫停並存下牌局，之後可以從大廳繼續。手機直放、橫放都能玩。</p>
 <p>還沒輪到你時，可以先勾「過牌或棄牌」或「過牌」，輪到你就自動執行，再按一次取消。勾了「過牌」後如果有人下注，勾選會自動取消，由你重新決定；「過牌或棄牌」則會直接棄牌。已經有人下注時，「過牌」會換成「跟注」並寫明金額，只跟這個數字，有人再加注就自動取消。每發一輪新牌，勾選都會清除。鍵盤一樣用 F 和 C。</p>
 <h2>對手</h2><p>每開新的一局，每位對手的習性都會重新隨機決定，名字和長相看不出打法，要靠你自己觀察。同一局裡習性不變。</p>
@@ -381,10 +386,11 @@ function tally() {
   else if (g.vh) { g.vh.forEach((v, i) => g.vp[i] += v); g.vn++; }
   g.vh = g.players.map(() => 0);
 }
-function doAct(type, to) {
+function doAct(type, to, quiet) {
   if (g.phase === 'preflop' && (type === 'raise' || type === 'call' && P.legal(g).toCall)) g.vh[g.toAct] = 1;
   const p = g.players[g.toAct];
   P.act(g, type, to);
+  if (quiet) return;
   if (p.last === '過牌') SND.check(); else if (p.folded) SND.fold(); else SND.chip(p.allin ? 9 : /跟注/.test(p.last) ? 3 : 5);
 }
 // 依對手人數建立座位
@@ -529,9 +535,36 @@ function animate(draw) {
 // 九人桌 [x, y, 下注 x, y, 莊家鈕 x, y]，左側由下往上，右側鏡射；x 為離中線的距離
 const NINE = ['B', 'M', 'U', 'T'];
 const SPOTS = { 1: ['T'], 2: ['LU', 'RU'], 3: ['LD', 'T', 'RD'], 4: ['LD', 'LU', 'RU', 'RD'], 5: ['LD', 'LU', 'T', 'RU', 'RD'] };
+// 手機橫放：上、中、下三排座位，牌桌左右撐滿；玩家的下注在左側、牌型在右側，不佔高度
+function layoutFlat(st, w, h, nine) {
+  const u = Math.min(h / 40, w / 80, 9), cx = w / 2, px = (el, o) => { for (const k in o) el.style[k] = o[k] + 'px'; }, at = (el, x, y) => px(el, { left: x, top: y });
+  st.style.setProperty('--u', u + 'px'); st.classList.remove('tall'); st.classList.toggle('nine', nine);
+  const half = u * 3.05 + 20, sw = Math.max(39, u * 4.7), top = half + 3, low = h - half - 3, mid = h * .52, bh = u * 7.67, bc = (h - u * .7) / 2 + 12;
+  const edge = w / 2 - sw - 5, X = { T: nine ? w * .155 : 0, U: Math.min(w * .335, w / 2 - 95 - sw), M: edge, D: nine ? w * .3 : w * .35 };
+  // 每個位置：[x, y, 下注 x, y, 莊家鈕 x, y]，x 為離中線的距離
+  const R = {
+    T: nine ? [X.T, top, X.T + 14, top + half + 14, X.T - sw - 14, top + 18] : [0, top, sw + 30, top + 12, -sw - 16, top + 16],
+    U: [X.U, top + 6, X.U - 35, top + half + 24, X.U, top + half + 15],
+    M: [X.M, mid, X.M - sw - 28, mid + 6, X.M - sw - 15, mid + 35],
+    D: [X.D, low, X.D - 34, low - half - 17, X.D + 8, low - half - 14],
+  };
+  px($('table'), { left: w * .035, top: h * .13, width: w * .93, height: h * .76 });
+  at($('mid'), cx, bc - bh / 2 - u * 2.8); $('under').hidden = true;
+  potAt = [cx, bc - bh / 2 - u * 1.7]; deckAt = [cx, bc];
+  at($('mark'), cx, bc); at($('msg'), cx, bc - bh / 2 - 1); // 結果顯示在底池的位置，不蓋住手牌
+  at(seats[0].el, cx, low); at(seats[0].bet, cx - sw - 34, low - 12); seats[0].d = [cx - sw - 18, low + 22];
+  g.players.forEach((_, i) => {
+    if (!i) return;
+    const spot = nine ? (i < 5 ? 'L' : 'R') + 'DMUT'[i < 5 ? i - 1 : 8 - i] : SPOTS[g.who.length][i - 1], side = spot[0] === 'L' ? -1 : 1, [x, y, bx, by, dx, dy] = R[spot.at(-1)], s = seats[i];
+    at(s.el, cx + side * x, y); at(s.bet, cx + side * bx, by); s.d = [cx + side * dx, dy];
+  });
+  at($('dealer'), ...seats[g.button].d);
+}
 function layout() {
   const st = $('stage'), w = st.clientWidth, h = st.clientHeight, tall = h > w * .92, nine = g.players.length === 9;
   if (!w || !h) return;
+  const flat = h < 410 && w > h * 1.75; st.classList.toggle('flat', flat);
+  if (flat) return layoutFlat(st, w, h, nine);
   const W = tall ? w : Math.min(w, h * (h < 380 ? 1.7 : 1.5)), H = tall ? h : Math.min(h, W / 1.25), u = tall ? (nine ? Math.max(8.5, Math.min(w / 38, h / 50, 17)) : Math.max(9, Math.min(w / 35, h / 45, 17))) : W / (nine ? 84 : 76), cx = w / 2, y0 = (h - H) / 2;
   st.style.setProperty('--u', u + 'px'); st.classList.toggle('tall', tall); st.classList.toggle('nine', nine);
   const px = (el, o) => { for (const k in o) el.style[k] = o[k] + 'px'; }, at = (el, x, y) => px(el, { left: x, top: y });
@@ -598,6 +631,7 @@ function render() {
     $('bprize').className = inside ? 'in' : '';
   }
   const over = me.chips <= 0 && done, champ = done && me.chips > 0 && (g.field ? P.left(g) === 1 : g.players.every((p, i) => !i || !p.chips));
+  $('msg').className = done ? '' : 'run';
   $('msg').textContent = done ? g.results.map(r => `${g.players[r.i].name}${r.name ? `以${r.name} ` : ''}贏得 ${money(r.amount)}`).join('；') : g.reveal ? '全下，直接發完公共牌' : '';
   let mine = me.cards.length && !me.folded ? (g.board.length ? P.handName(P.score([...me.cards, ...g.board])) : me.cards[0] >> 2 === me.cards[1] >> 2 ? `一對 ${P.RANKS[me.cards[0] >> 2]}` : `高牌 ${P.RANKS[Math.max(...me.cards) >> 2]}`) : '';
   if (mine && opt.odds && !done) {
@@ -618,7 +652,10 @@ function render() {
     slot = text; put($('pcheck'), text);
     $('pfold').setAttribute('aria-pressed', pre === 'fold'); $('pcheck').setAttribute('aria-pressed', pre === 'check' || pre === 'call');
   } else slot = '';
-  $('ctl').hidden = !my; $('nx').hidden = !done; $('wait').hidden = my || done; $('foot').className = my || done ? '' : 'idle';
+  $('ctl').hidden = !my; $('nx').hidden = !done; const sk = canSkip();
+  if (sk && $('sk').hidden) shownAt = performance.now();
+  $('sk').hidden = !sk; $('wait').hidden = my || done || sk; $('foot').className = my || done || sk ? '' : 'idle';
+  if (sk) { $('bskip').disabled = skipping; put($('bskip'), skipping ? '正在打完這手' : '<small>你已棄牌</small>跳到結果'); }
   if (my) {
     const L = P.legal(g), key = [g.hand, g.phase, g.raises].join();
     if (key !== shownTurn) { shownTurn = key; amount = L.min; }
@@ -628,7 +665,7 @@ function render() {
     for (const id of ['z33', 'z50', 'z75', 'z100', 'amt', 'range', 'braise']) $(id).disabled = !L.canRaise;
     setAmount(amount);
   } else if (done) put($('bnext'), !champ && !over ? '下一手' : f ? `<small>${champ ? '你是冠軍' : `第 ${standing()} 名出局`}${pay ? `，${f.won ? `獎金 ${fmt(f.won)}` : '沒有獎金'}` : ''}</small>再報名一場，報名費 ${fmt(opt.cfg.fee)}` : champ ? '你贏光全桌！再玩一局' : '籌碼輸光了，再玩一局');
-  else $('wait').textContent = me.folded ? '你已棄牌，等這手打完' : g.toAct === 0 ? '輪到你' : g.toAct > 0 ? `輪到${g.players[g.toAct].name}` : '發牌中';
+  else $('wait').textContent = g.toAct === 0 ? '輪到你' : g.toAct > 0 ? `輪到${g.players[g.toAct].name}` : '發牌中';
   if (g.toAct !== 0) shownTurn = '';
 }
 function setAmount(v) {
@@ -660,20 +697,36 @@ function setPre(type) {
 // 按鈕剛換成正式動作的瞬間不接受點擊，免得想勾選卻按成跟注
 const press = (type, to) => { if (performance.now() - shownAt > 350) play(type, to); };
 
+// 棄牌後直接打完這手：對手照原本的程式逐一決定，只省略中間畫面。分段計算，畫面不會卡住
+let skipping = false, skipAt = 0;
+const canSkip = () => g.players[0].folded && g.phase !== 'done';
+function skip() {
+  if (skipping || !canSkip() || performance.now() - shownAt < 350) return;
+  clearTimeout(timer); skipping = true; render();
+  timer = setTimeout(function run() {
+    const t = performance.now();
+    while (g.phase !== 'done' && performance.now() - t < 24) g.toAct > 0 ? doAct(...turn(), true) : P.advance(g);
+    if (g.phase !== 'done') return timer = setTimeout(run);
+    skipAt = performance.now(); loop();
+  }, 20);
+}
+const turn = () => { const [type, to] = P.decide(g, style(g.who[g.toAct - 1]), Math.random, g.level); return [type, to]; };
+
 let think = 0;
 function loop() {
+  skipping = false;
   checkPre();
   const f = (opt.fast ? .3 : 1) * (g.players[0].folded ? .5 : 1);
   think = Math.round((700 + Math.random() * 700) * f);
   settle(); clearTimeout(timer); const wait = animate(render); save();
   if (g.toAct === 0 && pre) timer = setTimeout(() => { const type = pre === 'fold' && P.legal(g).toCall ? 'fold' : 'call'; pre = null; play(type); }, 400 * f);
   if (g.phase === 'done' || g.toAct === 0) return;
-  if (g.toAct > 0) timer = setTimeout(() => { doAct(...P.decide(g, style(g.who[g.toAct - 1]), Math.random, g.level)); loop(); }, think + wait);
+  if (g.toAct > 0) timer = setTimeout(() => { doAct(...turn()); loop(); }, think + wait);
   else timer = setTimeout(() => { P.advance(g); loop(); }, (g.reveal ? 1300 : 750) * f);
 }
 const play = (type, to) => { if (g.toAct !== 0) return; const L = P.legal(g); if (type === 'fold' && !L.toCall || type === 'raise' && !L.canRaise) return; doAct(type, to); loop(); };
 function nextHand() {
-  if (g.phase !== 'done') return;
+  if (g.phase !== 'done' || performance.now() - skipAt < 500) return; // 連點「跳到結果」不會誤按成下一手
   tally();
   if (g.players[0].chips <= 0 || (g.field ? P.left(g) : g.players.filter(p => p.chips > 0).length) < 2) fresh();
   else { g.note = ''; const moved = g.field && regroup(); deal(); if (moved) seat(); }
@@ -682,7 +735,7 @@ function nextHand() {
 }
 const on = (id, f) => $(id).onclick = f;
 on('bfold', () => press('fold')); on('bcall', () => press('call')); on('braise', () => press('raise', amount));
-on('pfold', () => setPre('fold')); on('pcheck', () => setPre('match')); on('bnext', nextHand);
+on('pfold', () => setPre('fold')); on('pcheck', () => setPre('match')); on('bnext', nextHand); on('bskip', skip);
 $('range').oninput = e => setAmount(+e.target.value);
 for (const z of [33, 50, 75, 100]) on('z' + z, () => setAmount(potSize(z / 100)));
 $('amt').onchange = e => { const v = parseFloat(e.target.value.replace(/,/g, '')); setAmount(v > 0 ? v * (opt.unit === 'bb' ? g.bb : 1) : amount); };
@@ -715,7 +768,7 @@ addEventListener('keydown', e => {
   const k = e.key.toLowerCase();
   if (k === 'm') $('bsnd').click(); else if (k === 'f') $('pre').hidden ? press('fold') : setPre('fold'); else if (k === 'c') $('pre').hidden ? press('call') : setPre('match'); else if (k === 'r') press('raise', amount);
   else if ((k === 'arrowleft' || k === 'arrowright') && g.toAct === 0 && P.legal(g).canRaise) { e.preventDefault(); setAmount(amount + (k === 'arrowleft' ? -g.bb : g.bb)); }
-  else if (k === ' ' && g.phase === 'done' && e.target.tagName !== 'BUTTON') { e.preventDefault(); nextHand(); }
+  else if (k === ' ' && e.target.tagName !== 'BUTTON') { if (canSkip()) { e.preventDefault(); skip(); } else if (g.phase === 'done') { e.preventDefault(); nextHand(); } }
 });
 
 // 大廳：牌局暫停並存檔，回來時從原處繼續
