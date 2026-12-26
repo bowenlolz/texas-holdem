@@ -7,13 +7,13 @@
 <meta name="theme-color" content="#1a1b1d"><meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-512.png">
 <style>
-:root{color-scheme:dark;--bg:#131416;--panel:#1e1f22;--line:#404247;--ink:#f1f2f4;--mute:#a9acb3;--gold:#f0c558;--blue:#6bbcf0;--felt1:#2f8f3a;--felt2:#17601f;--felt3:#0a3411;--num:"HelveticaNeue-CondensedBold","Helvetica Neue","Roboto Condensed","Arial Narrow",Arial,sans-serif}
+:root{color-scheme:dark;--bg:#131416;--panel:#1e1f22;--line:#404247;--ink:#f1f2f4;--mute:#aeb1b8;--gold:#f0c558;--ivory:#f7f2e3;--brass:linear-gradient(#f6dc97,#dcab48 60%,#c4902f);--go:linear-gradient(#3a9a55,#1f6b37);--coal:linear-gradient(#3b3d43,#25272b);--blue:#6bbcf0;--felt1:#2f8f3a;--felt2:#17601f;--felt3:#0a3411;--weave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");--num:"HelveticaNeue-CondensedBold","Helvetica Neue","Roboto Condensed","Arial Narrow",Arial,sans-serif}
 :root[data-cloth=purple]{--felt1:#5a3f6e;--felt2:#392649;--felt3:#1d1228}
 :root[data-cloth=blue]{--felt1:#2f6f9e;--felt2:#174566;--felt3:#0a2438}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
-button{font:inherit;font-weight:700;color:var(--ink);border:1px solid var(--line);border-radius:4px;min-height:44px;padding:0 14px;cursor:pointer;background:linear-gradient(#45474d,#2c2e32);touch-action:manipulation}
+button{font:inherit;font-weight:700;color:var(--ink);border:1px solid var(--line);border-radius:7px;min-height:44px;padding:0 14px;cursor:pointer;background:var(--coal);touch-action:manipulation}
 button:hover{filter:brightness(1.18)}button:active{transform:translateY(1px)}button:disabled{opacity:.4;cursor:default;filter:none}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 #app{position:relative;height:100%;min-height:560px;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
@@ -24,12 +24,12 @@ h1{font-size:16px;font-weight:700;line-height:1.2;margin:0}
 nav [aria-pressed]::before{content:"";display:inline-block;width:11px;height:11px;margin-right:6px;border-radius:50%;background:#0b0c0d;border:2px solid #6d7078;vertical-align:-1px}
 nav [aria-pressed=true]{color:var(--gold)}nav [aria-pressed=true]::before{background:var(--gold);border-color:#7d6526}
 
-#stage{position:relative;overflow:hidden;font-size:var(--u,12px);background:radial-gradient(ellipse at 50% 30%,#5a5b5f 0,#3b3c3f 45%,#1d1e20 100%)}
+#stage{position:relative;overflow:hidden;font-size:var(--u,12px);background:radial-gradient(ellipse at 50% 30%,#4a4640 0,#2f2d2a 45%,#171615 100%)}
 #table{position:absolute;border-radius:17em/17em;background:linear-gradient(#3a3b3e,#141516 14%,#0a0a0b 80%,#1e1f21);box-shadow:0 1.6em 2.4em #000b,inset 0 1px 1px #ffffff40;transform:perspective(75em) rotateX(13deg)}
 .tall #table{transform:none;border-radius:13em}
 #table::before,#table::after{content:"";position:absolute;border-radius:inherit}
 #table::before{inset:1.5em;background:linear-gradient(#5b4a26,#b08a3f)}
-#table::after{inset:1.64em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse at 50% 42%,var(--felt1) 0,var(--felt2) 50%,var(--felt3) 100%);box-shadow:inset 0 .4em 1.6em #000c}
+#table::after{inset:1.64em;background:var(--weave),radial-gradient(ellipse at 50% 42%,var(--felt1) 0,var(--felt2) 50%,var(--felt3) 100%);box-shadow:inset 0 .4em 1.6em #000c}
 #mark.on{color:var(--gold);z-index:4}
 #mark{position:absolute;z-index:1;transform:translate(-50%,-50%);color:#ffffff1f;font-weight:900;font-size:2.2em;white-space:nowrap}
 
@@ -47,14 +47,17 @@ nav [aria-pressed=true]{color:var(--gold)}nav [aria-pressed=true]::before{backgr
 .bar{position:absolute;left:0;right:0;bottom:-7px;height:4px;border-radius:2px;background:linear-gradient(90deg,#f2e14b,#6fd14a);transform-origin:left;animation:clock var(--t) linear forwards}
 @keyframes clock{to{transform:scaleX(.06)}}
 .vp{position:absolute;z-index:4;left:-3px;bottom:100%;margin-bottom:-5px;min-width:25px;padding:0 3px;border-radius:3px;background:#17181a;border:1px solid var(--vc,#6d727d);color:#fff;font:700 13px/18px var(--num);text-align:center}
-.tag{position:absolute;z-index:5;left:50%;bottom:100%;margin-bottom:.9em;transform:translateX(-50%);padding:0 .7em;border-radius:3px;font-size:13px;line-height:20px;font-weight:700;white-space:nowrap;background:#0d0e10f0;color:#fff;border:1px solid #8a8d94}
+.tag{position:absolute;z-index:5;left:50%;bottom:100%;margin-bottom:-.25em;transform:translateX(-50%);padding:0 .7em;border-radius:99px;font-size:13px;line-height:20px;font-weight:700;white-space:nowrap;background:#0d0e10f0;color:#fff;border:1px solid #8a8d94}
 .tag:empty,.open .tag:not(.w){display:none}.tag.a{border-color:#e5404d;color:#ff8d95}.tag.c{border-color:#d8a92c;color:#ffd978}
 .tag.w{background:none;border:0;margin-bottom:-.15em;font:900 max(22px,2.3em)/1 var(--num);letter-spacing:.02em;color:#ffe08a;-webkit-text-stroke:.05em #7a4c08;paint-order:stroke;text-shadow:0 .08em 0 #7a4c08,0 0 .5em #ffb52e;-webkit-text-stroke-width:.12em}
 
 .hole{position:absolute;z-index:2;left:50%;top:1.5em;transform:translateX(-50%);display:flex;--w:4.7em}
 .hole .card{transform:rotate(-3deg)}.hole .card+.card{margin-left:-.5em;transform:rotate(3deg)}
+.seat:not(.me,.open) .hole{--w:2.7em;left:84%;top:2.7em}.seat:not(.me,.open) .hole .card+.card{margin-left:-1.5em}
+.seat.rt:not(.me,.open) .hole{left:16%}.rt .vp{left:auto;right:-3px}
+.nine.tall .seat:not(.me,.open) .hole{left:68%}.nine.tall .seat.rt:not(.me,.open) .hole{left:32%}
 .open .hole{--w:5em;top:.2em}.open .hole .card+.card{margin-left:-.9em}
-.nine.tall .seat:not(.me) .hole{--w:4em;top:1.9em}.nine.tall .seat.open:not(.me) .hole{--w:3.7em;top:1.2em}
+.nine.tall .seat.open:not(.me) .hole{--w:3.7em;top:1.2em}
 .me .hole{--w:5.7em;top:-.7em}.me .hole .card+.card{margin-left:-1.5em}
 .card{position:relative;flex:none;overflow:hidden;width:var(--w);height:calc(var(--w)*1.42);border-radius:calc(var(--w)*.08);background:var(--k);color:#fff;box-shadow:0 .1em .4em #000a,inset 0 0 0 1px #ffffff30;font-family:var(--num);font-weight:800}
 .k0{--k:linear-gradient(#25a03c,#0f7526)}.k1{--k:linear-gradient(#2f66c4,#1a4593)}.k2{--k:linear-gradient(#b8252f,#86131c)}.k3{--k:linear-gradient(#3b3d42,#1b1c1f)}
@@ -94,7 +97,8 @@ footer{background:#17181a;padding:7px 10px max(9px,env(safe-area-inset-bottom));
 #range::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:radial-gradient(#e9c46a 0 25%,#1d1e20 27% 45%,#0000 46%),repeating-conic-gradient(#f4f1e6 0 30deg,#1d1e20 30deg 60deg);border:1px solid #000}
 #range::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:repeating-conic-gradient(#f4f1e6 0 30deg,#1d1e20 30deg 60deg);border:1px solid #000}
 #range:disabled{opacity:.4}
-#go button,#bnext{min-height:58px;font-size:17px;font-weight:700;line-height:1.25;white-space:nowrap;padding:0 4px;border:2px solid #5a0f16;border-radius:5px;background:linear-gradient(#d2474f,#a8252f 50%,#8c1a24);box-shadow:inset 0 0 0 1px #ff9aa066,0 2px 5px #000a;text-shadow:0 1px 2px #000a}
+#go button,#bnext{min-height:58px;font-size:17px;font-weight:700;line-height:1.25;white-space:nowrap;padding:0 4px;border-radius:8px}
+#braise,#bnext,.yes,.main{background:var(--brass)!important;color:#241a05;border-color:#7d5c1c!important;box-shadow:inset 0 1px 0 #fff8}#bcall{background:var(--go);border-color:#0f3d1e;box-shadow:inset 0 1px 0 #ffffff40}
 #go small{display:block;font-size:15px;font-weight:700}
 #pre{margin-top:6px}#pre button{flex:1 1 0;min-height:58px;padding:0 6px;font-size:16px;white-space:nowrap}
 #pre button::before{content:"";display:inline-block;width:16px;height:16px;margin-right:8px;border:2px solid #9a9da5;border-radius:3px;background:#0b0c0d;vertical-align:-2px}
@@ -128,7 +132,7 @@ nav{display:none;position:absolute;right:6px;top:calc(100% + 4px);width:168px;pa
 nav.show{display:grid}nav button{min-height:46px;padding:0 12px;font-size:16px;text-align:left;white-space:nowrap}nav [aria-pressed]::before{margin-right:9px}nav #blog{border-top:1px solid var(--line);border-radius:0}
 }
 
-dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;width:min(520px,calc(100% - 24px));max-height:90%;padding:16px 18px;overflow:auto}
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;width:min(520px,calc(100% - 24px));max-height:90%;padding:16px 18px;overflow:auto}
 dialog::backdrop{background:#000b}
 dialog h2{font-size:20px;font-weight:900;margin:0 0 8px;line-height:1.25}dialog p{margin:0 0 12px}
 .hr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-weight:700}
@@ -138,23 +142,27 @@ dialog h2{font-size:20px;font-weight:900;margin:0 0 8px;line-height:1.25}dialog 
 fieldset[hidden]{display:none}fieldset{border:0;margin:0 0 12px;padding:0}legend{font-weight:700;padding:0 0 5px}
 .seg{display:flex;gap:6px}.seg+legend{padding-top:10px}.seg label{flex:1;position:relative;cursor:pointer}
 .seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.seg span{display:grid;place-items:center;min-height:44px;padding:4px;border:1px solid var(--line);border-radius:4px;background:#2b2c30;font-weight:700;text-align:center;line-height:1.25}
+.seg span{display:grid;place-items:center;min-height:44px;padding:4px;border:1px solid var(--line);border-radius:7px;background:#25272bd9;font-weight:700;text-align:center;line-height:1.25}
 .seg small{display:block;font-size:13px;font-weight:500;color:var(--mute)}
-.seg :checked+span{background:#f0d083;color:#17181c;border-color:#f0d083}.seg :checked+span small{color:#4a3a12}
+.seg :checked+span{background:var(--ivory);color:#17181c;border-color:var(--ivory)}.seg :checked+span small{color:#4a3a12}
 .seg :focus-visible+span{outline:2px solid #fff;outline-offset:2px}
-.yes{background:linear-gradient(#d2474f,#8c1a24)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 #bhome{font-size:15px;padding:0 10px 0 6px;min-height:38px;background:none;border:0;color:var(--gold);white-space:nowrap}
-#home{position:fixed;inset:0;z-index:20;overflow:auto;display:grid;background:radial-gradient(ellipse at 50% 32%,var(--felt1),var(--felt2) 45%,var(--felt3) 90%);padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-#home>div{margin:auto;width:min(360px,100%);display:grid;gap:26px}
-#fan{display:flex;justify-content:center;--w:clamp(58px,17vmin,92px);height:calc(var(--w)*1.75);align-items:flex-end}
+#home{position:fixed;inset:0;z-index:20;overflow:auto}
+/* 每個遊戲的開始頁：上面是牌與名稱，操作靠近拇指 */
+.lob{display:grid;background:var(--weave),radial-gradient(ellipse at 50% 28%,var(--felt1),var(--felt2) 50%,var(--felt3) 100%);padding:calc(max(8px,env(safe-area-inset-top)) + 48px) max(18px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+.lob>div{width:min(460px,100%);margin:0 auto;display:grid;grid-template-rows:minmax(min-content,1fr) auto;gap:22px}
+.bkl{position:absolute;z-index:2;left:max(10px,env(safe-area-inset-left));top:max(8px,env(safe-area-inset-top));background:#0007;border-color:#fff3;border-radius:99px;font-size:16px}
+.hero{align-self:center;display:grid;justify-items:center;gap:14px;text-align:center}.hero h2{margin:0;font-size:clamp(44px,13vmin,84px);font-weight:900;line-height:1.1;letter-spacing:.02em;color:#fff;text-shadow:0 2px 0 #0005}.hero p{margin:0;font-size:16px;color:#ffffffd9}
+.acts{display:grid;gap:12px}.acts .row{gap:10px}.acts button{min-height:52px;font-size:17px;border-color:#0006}.acts .main{min-height:66px;font-size:20px}.acts .main small{display:block;font-size:14px;font-weight:700;line-height:1.35;opacity:.8}
+.acts fieldset{margin:0}.acts legend{color:#fff}
+#fan{display:flex;justify-content:center;--w:clamp(62px,16.500vmin,124px);height:calc(var(--w)*1.72);align-items:flex-end}
 #fan .card{flex:none;margin:0 calc(var(--w)*-.17);transform-origin:50% 160%;transform:rotate(calc((var(--i) - 2)*11deg));box-shadow:0 4px 10px #0008}
-#home h2{margin:0;text-align:center;font-size:clamp(38px,11vmin,56px);font-weight:900;line-height:1.15;color:#fff;text-shadow:0 2px 0 #0006}
-#menu{display:grid;gap:10px}#menu .row{gap:10px}
-#menu button{min-height:52px;font-size:17px;border-color:#0006}
-#menu .main{min-height:64px;font-size:19px;border:2px solid #5a0f16;background:linear-gradient(#d2474f,#a8252f 50%,#8c1a24);box-shadow:inset 0 0 0 1px #ff9aa066,0 3px 8px #0007}
-#menu small{display:block;font-size:14px;font-weight:500;line-height:1.35}
-#purse{margin:0;text-align:center;font-size:15px;color:#e4efe4}
+@media(orientation:landscape){.lob{padding-bottom:max(12px,env(safe-area-inset-bottom))}.lob>div{width:min(980px,100%);grid-template:auto/1fr 1fr;align-items:center;gap:8px 40px;margin:auto}}
+@media(orientation:landscape) and (max-height:500px){.lob{padding-top:12px}.acts{gap:9px}.acts button{min-height:46px}.acts .main{min-height:56px;font-size:18px}.hero{gap:8px}#fan{--w:62px}}
+@media(min-width:700px) and (min-height:600px){#clock,#bprize{right:10px;top:10px;padding:5px 12px;font-size:15px}#clock b{font-size:17px}#bprize{right:auto;left:10px}.lob>div{width:min(560px,100%)}.acts .main{min-height:74px;font-size:23px}.acts button{min-height:58px;font-size:19px}.hero p{font-size:19px}}
+@media(min-width:900px) and (min-height:501px) and (orientation:landscape){.lob>div{width:min(980px,100%)}}
+@media(orientation:portrait) and (max-height:600px){#clock,#bprize{top:1px;min-height:40px}}
 /* 手機橫放：牌桌佔滿寬度，按鈕在下方排成一列 */
 @media(orientation:landscape) and (max-height:500px){
 .seat{width:max(78px,9.4em)}.chips{height:1.5em}
@@ -168,7 +176,6 @@ footer>.row,#ctl{flex:1;min-width:0}footer button,#go button,#pre button,#nx but
 .flat .bar{bottom:0}.flat #msg{transform:translate(-50%,-100%);max-width:64%}.flat #msg.run{display:none}.flat:has(#msg:not(:empty,.run)) #pot{visibility:hidden}
 .flat #mine{left:calc(100% + 6px);top:auto;bottom:6px;transform:none;text-align:left}.flat #mine span{display:block;margin:0}
 #dset{width:min(700px,calc(100% - 24px));max-height:calc(100% - 12px)}#dset h2{padding-top:8px;font-size:18px;margin-bottom:4px}#fields{columns:2;column-gap:20px}#fields fieldset{break-inside:avoid;margin-bottom:8px}#fields legend{padding-bottom:3px}#dfoot{padding:6px 18px 8px;display:grid;grid-template-columns:1fr minmax(280px,44%);gap:0 14px;align-items:center}#dfoot p,#dfoot p:first-child{grid-column:1;margin:0;font-size:13px}#dfoot .row{grid-column:2;grid-row:1/3;margin:0}
-#home>div{width:min(720px,100%);grid-template-columns:1fr 1fr;align-items:center;gap:8px 32px}#menu{grid-column:2;grid-row:1/4}#fan{align-self:end}#home h2{align-self:start}#purse{align-self:start}
 }
 html{-webkit-text-size-adjust:100%;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
 body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -185,9 +192,8 @@ input{-webkit-user-select:text;user-select:text}label,summary{touch-action:manip
 <symbol id="s2" viewBox="0 0 24 24"><path fill="currentColor" d="M12 22C5 16 2 12.500 2 8.500A5.300 5.300 0 0 1 12 6a5.300 5.300 0 0 1 10 2.500C22 12.500 19 16 12 22"/></symbol>
 <symbol id="s3" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.500C17 7 22 10 22 14.500a4.700 4.700 0 0 1-8.700 2.300Q13.500 20.500 16 22.500H8q2.500-2 2.700-5.700A4.700 4.700 0 0 1 2 14.500C2 10 7 7 12 1.500"/></symbol>
 </svg>
-<section id="home" aria-label="大廳"><div><div id="fan" aria-hidden="true"></div><h2>德州撲克</h2>
-<div id="menu"><button id="bcont" class="main"></button><button id="bnew">開新牌局</button><div class="row"><button id="bstat2">戰績</button><button id="bhelp2">規則</button><button id="blook2">外觀</button></div><button id="bhub">‹ 選遊戲</button></div>
-<p id="purse"></p></div></section>
+<section id="home" class="lob" aria-label="德州撲克"><button id="bhub" class="bkl">‹ 選遊戲</button><div><div class="hero"><div id="fan" aria-hidden="true"></div><h2>德州撲克</h2><p id="purse"></p></div>
+<div id="menu" class="acts"><button id="bcont" class="main"></button><button id="bnew">開新牌局</button><div class="row"><button id="bstat2">戰績</button><button id="bhelp2">規則</button><button id="blook2">外觀</button></div></div></div></section>
 <div id="app" inert>
 <header><button id="bhome" aria-label="回大廳">‹ 大廳</button><span id="info"></span>
 <button id="bmenu" aria-expanded="false" aria-controls="nav">選單</button>
@@ -556,7 +562,7 @@ function layoutFlat(st, w, h, nine) {
   const R = {
     T: nine ? [X.T, top, X.T + 14, top + half + 14, X.T - sw - 14, top + 18] : [0, top, sw + 30, top + 12, -sw - 16, top + 16],
     U: [X.U, top + 6, X.U - 35, top + half + 24, X.U, top + half + 15],
-    M: [X.M, mid, X.M - sw - 28, mid + 6, X.M - sw - 15, mid + 35],
+    M: [X.M, mid, X.M - sw - 28, mid - 5, X.M - sw - 15, mid + 24],
     D: [X.D, low, X.D - 34, low - half - 17, X.D + 8, low - half - 14],
   };
   px($('table'), { left: w * .035, top: h * .13, width: w * .93, height: h * .76 });
@@ -569,8 +575,10 @@ function layoutFlat(st, w, h, nine) {
     const spot = nine ? (i < 5 ? 'L' : 'R') + 'DMUT'[i < 5 ? i - 1 : 8 - i] : SPOTS[g.who.length][i - 1], side = spot[0] === 'L' ? -1 : 1, [x, y, bx, by, dx, dy] = R[spot.at(-1)], s = seats[i];
     at(s.el, cx + side * x, y); at(s.bet, cx + side * bx, by); s.d = [cx + side * dx, dy];
   });
-  at($('dealer'), ...seats[g.button].d);
+  at($('dealer'), ...seats[g.button].d); inward(w);
 }
+// 右半邊的對手，手牌改放頭像左側，不會超出畫面
+function inward(w) { seats.forEach(s => s.el.classList.toggle('rt', parseFloat(s.el.style.left) > w * .55)); }
 function layout() {
   const st = $('stage'), w = st.clientWidth, h = st.clientHeight, tall = h > w * .92, nine = g.players.length === 9;
   if (!w || !h) return;
@@ -582,7 +590,7 @@ function layout() {
   const more = h - u * (nine ? 50 : 45), wide = tall ? 0 : Math.max(0, 39 - u * 4.7), hero = y0 + H - u * .4 - 26 - u * 5.1 - (wide && 8); // wide：小畫面名牌比例較寬，籌碼要多讓開一些
   // // 名牌下方留給牌型
   const rows = tall ? { D: h - u * 9.8 - more * .1, U: u * 10.6 + more * .22, T: u * 5.6 } : { D: y0 + H * .655, U: y0 + H * .235, T: y0 + Math.max(H * .118, u * 5.4) };
-  const bh = u * (tall ? (nine ? 3.8 : 4.6) : 5.4) * 1.42, bc = tall ? (nine ? u * 24 + more * .45 : u * 22.6 + more * .42) : y0 + H * (nine ? .44 : .452);
+  const bh = u * (tall ? (nine ? 3.8 : 4.6) : 5.4) * 1.42, bc = tall ? (nine ? u * 24 + more * .45 : u * 23.1 + more * .42) : y0 + H * (nine ? .44 : .452);
   if (tall) px($('table'), { left: u * 2, top: u * 6.5, width: w - u * 4, height: h - u * 13 });
   else px($('table'), { left: cx - W * .43, top: y0 + H * .185, width: W * .86, height: H * (nine ? .585 : .625) });
   at($('mid'), cx, bc - bh / 2 - u * 2.8);
@@ -590,10 +598,10 @@ function layout() {
   potAt = [cx, tall ? bc - bh / 2 - u * 1.7 : bc + bh / 2 + u * 1.1]; deckAt = [cx, bc];
   at($('mark'), cx, bc); at($('msg'), cx, bc + bh / 2 + u * 2.3);
   at(seats[0].el, cx, hero); at(seats[0].bet, cx, tall ? hero - u * 8.6 : Math.min(y0 + H * .655, hero - u * 8));
-  seats[0].d = [cx - u * 7, hero - u * (tall ? 6.6 : 4.8)];
+  seats[0].d = [cx - u * (tall ? 6.4 : 7), hero - u * (tall ? 6.6 : 4.8)];
   if (nine) {
     const edge = w / 2 - Math.max(u * 5, 46), R = tall
-      ? { B: [edge, hero - u * .6, -8.4, -7.3, -6.6, -2.2], M: [edge, u * 26.5 + more * .5, -8.4, 2.3, -6.4, 5.4], U: [edge, u * 13.5 + more * .2, -8.4, 2.8, -6.4, 5.8], T: [Math.max(u * 5.2, 46), u * 5.4, 1, 7, -3.6, 7.2] }
+      ? { B: [edge, hero - u * .6, -8.4, -7.3, -6.6, -2.2], M: [edge, u * 26.5 + more * .5, -8.4, 2.3, -6.4, 5.4], U: [edge, u * 13.5 + more * .2, -8.4, 2.8, -5.9, 5.8], T: [Math.max(u * 5.2, 46), u * 5.4, 1, 7, -3.6, 7.2] }
       : { B: [W * .27, y0 + H * .69, -3, -7.5, -6.4, -2.6], M: [W * .42, y0 + H * .47, -9, 1, -6.5, 4.6], U: [W * .36, y0 + H * .25, -8.8, 3.5, -5.4, 7.3], T: [W * .15, y0 + Math.max(H * .118, u * 5.4), 0, 7.2, -6.2, 7] };
     for (let i = 1; i < 9; i++) {
       const side = i < 5 ? -1 : 1, k = NINE[i < 5 ? i - 1 : 8 - i], [x, y, bx, by, dx, dy] = R[k], X = cx + side * (wide ? Math.min(x, w / 2 - 42) : x), s = seats[i];
@@ -604,11 +612,11 @@ function layout() {
     const s = seats[i + 1], row = k.at(-1), dir = k[0] === 'L' ? 1 : -1, y = rows[row]; // dir：朝桌心的方向
     const x = row === 'T' ? cx : cx - dir * (tall ? w / 2 - Math.max(u * 5, 46) : W * (row === 'D' ? .39 : .36));
     at(s.el, x, y);
-    const [bx, by, dx, dy] = row === 'T' ? [0, 7.2, -6.4, 7] : tall ? (row === 'D' ? [2.6, -6.7, 6.8, -5.6] : [7, 4.7, 3.6, 6.6]) : row === 'D' ? [10, -2.6, 7.4, 1.6] : [9.6, 5, 5.4, 6.6];
+    const [bx, by, dx, dy] = row === 'T' ? [0, 7.2, -6.4, 7] : tall ? (row === 'D' ? [2.6, -6.95, 7.5, -5.6] : [7, 4.7, 3.1, 6.6]) : row === 'D' ? [10, -2.6, 7.4, 1.6] : [9.6, 5, 5.4, 6.6];
     at(s.bet, x + dir * (bx * u + Math.sign(bx) * wide), y + by * u); s.d = [x + dir * (dx * u + Math.sign(dx) * (wide && wide + 7)), y + dy * u];
     if (wide && row === 'T') at(s.bet, x + 68, y + 24); // 正上方的座位空間小，籌碼放旁邊
   });
-  at($('dealer'), ...seats[g.button].d);
+  at($('dealer'), ...seats[g.button].d); inward(w);
 }
 const tone = t => /加注|下注|全下/.test(t) ? 'a' : /跟注/.test(t) ? 'c' : '';
 
@@ -617,7 +625,7 @@ function render() {
   const mark = c => show ? (best.has(c) ? 'best' : 'dim') : '';
   g.players.forEach((p, i) => {
     const s = seats[i], open = i > 0 && g.reveal && !p.folded, win = done && wins.has(i), won = hold ? g.results.reduce((t, w) => t + (w.i === i ? w.amount : 0), 0) : 0, stack = p.chips - won, allin = !stack && p.allin && (!done || hold);
-    const last = win ? 'WIN' : p.out || done || g.toAct === i ? '' : p.last.split(' ')[0].replace('到', '');
+    const last = win ? 'WIN' : p.out || done || g.toAct === i ? '' : /盲/.test(p.last) ? '' : p.last.split(' ')[0].replace('到', '');
     for (const [k, v] of Object.entries({ fold: p.folded || p.out, gone: !!p.out, empty: !!p.empty, turn: g.toAct === i, win, open })) s.el.classList.toggle(k, v);
     const seen = g.vn - (g.vs?.[i] || 0), v = seen > 0 && !p.out ? Math.round(g.vp[i] / seen * 100) : -1;
     put(s.plate, `<div class="tag ${win ? 'w' : tone(last)}">${last}</div>${v < 0 ? '' : `<div class="vp" title="入池率" style="--vc:${v < 25 ? '#6bbcf0' : v < 50 ? '#8a8d94' : '#e5404d'}">${v}</div>`}<span>${p.name}</span><b class="${allin ? 'all' : ''}">${p.out ? '出局' : allin ? '全下' : money(stack)}</b>${i && g.toAct === i ? `<div class="bar" style="--t:${think}ms"></div>` : ''}`);
@@ -804,7 +812,7 @@ on('bhome', () => { save(); showHome(true); }); on('bcont', () => { showHome(fal
 $('fan').innerHTML = parse('s10 sJ sQ sK sA').map((c, i) => cardHTML(c).replace('<div class="card', `<div style="--i:${i}" class="card`)).join('');
 
 // 給大老二和麻將共用：牌面、頭像、音效與開關
-window.Table = { SND, parse, cardHTML, who, face: (id, k) => faceSVG(id < 0 ? ME : who(id), k), opt: () => opt, toggle: k => { opt[k] = !opt[k]; if (g) render(); save(); if (k === 'sound' && opt.sound) SND.chip(3); },
+window.Table = { SND, chips, parse, cardHTML, who, face: (id, k) => faceSVG(id < 0 ? ME : who(id), k), opt: () => opt, toggle: k => { opt[k] = !opt[k]; if (g) render(); save(); if (k === 'sound' && opt.sound) SND.chip(3); },
   home: () => showHome(true), poker: () => { showHome(true); return $('bcont').hidden ? '' : $('bcont').querySelector('small').textContent; } };
 on('bhub', () => Games.hub());
 Games.init();

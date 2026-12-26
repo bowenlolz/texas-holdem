@@ -34,40 +34,57 @@ const tile = (id, cls = '', attr = '') => id === null ? `<i class="mt back ${cls
 
 // ── 樣式 ──
 const CSS = `
-#hub,#gx{position:fixed;inset:0;z-index:30;overflow:auto;background:radial-gradient(ellipse at 50% 32%,var(--felt1),var(--felt2) 45%,var(--felt3) 90%);--sl:env(safe-area-inset-left);--sr:env(safe-area-inset-right)}
-#hub{display:grid;padding:max(16px,env(safe-area-inset-top)) max(16px,var(--sr)) max(16px,env(safe-area-inset-bottom)) max(16px,var(--sl))}
-#hub>div{margin:auto;width:min(560px,100%)}#hub h2{margin:0 0 18px;text-align:center;font-size:clamp(28px,8vmin,40px);font-weight:900;color:#fff;line-height:1.2;text-shadow:0 2px 0 #0006}
-#games{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#games button{display:grid;grid-template-rows:1fr auto auto;justify-items:center;gap:2px;min-height:178px;padding:14px 8px 12px;border-radius:10px;border:1px solid #ffffff26;background:linear-gradient(#0b0c0dcc,#0b0c0de6);box-shadow:0 4px 12px #0006}
-#games button>span{font-size:19px;font-weight:900;line-height:1.35}#games small{font-size:13px;font-weight:500;color:#cfd3da;line-height:1.35}#games small.on{color:var(--gold)}
-.emb{display:flex;align-self:center;justify-content:center;align-items:center;--w:46px;--tw:36px}.emb .card,.emb .mt{margin:0 -3px;box-shadow:0 3px 7px #0009}.emb>:first-child{transform:rotate(-8deg)}.emb>:last-child{transform:rotate(8deg)}.emb>:nth-child(2):not(:last-child){transform:translateY(-5px)}
-#hub p{margin:16px 0 0;text-align:center;font-size:14px;color:#d6e3d8}
+[data-k=bigtwo]{--felt1:#2f6fa8;--felt2:#17456b;--felt3:#0a2338}[data-k=jp]{--felt1:#23877c;--felt2:#0f5750;--felt3:#062b2a}[data-k=tw]{--felt1:#ab4640;--felt2:#722428;--felt3:#380e13}
+#hub,#gx{position:fixed;inset:0;z-index:30;overflow:auto;--sl:env(safe-area-inset-left);--sr:env(safe-area-inset-right)}
+#gx{background:var(--weave),radial-gradient(ellipse at 50% 36%,var(--felt1),var(--felt2) 55%,var(--felt3) 100%)}
+/* 大廳：四張牌桌鋪滿畫面，每張有自己的桌布 */
+#hub{background:#0c0b0a}#hub h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#games{min-height:100%;display:grid;grid-template:repeat(4,minmax(132px,1fr))/1fr;gap:7px;padding:7px 0 0}
+#games button{position:relative;overflow:hidden;border:0;border-radius:0;padding:14px calc(var(--sr) + 14px) 14px calc(var(--sl) + 24px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;text-align:left;background:var(--weave),radial-gradient(ellipse at 78% 45%,var(--felt1),var(--felt2) 62%,var(--felt3) 118%);box-shadow:0 0 0 1px #b08a3f,0 0 0 5px #1c1917,inset 0 0 26px #0007}
+#games button:first-child{padding-top:max(14px,env(safe-area-inset-top))}#games button:last-child{padding-bottom:max(14px,env(safe-area-inset-bottom))}
+#games button:hover{filter:none}#games button:hover .emb,#games button:active .emb{transform:translateY(-5px)}#games button:focus-visible{outline-offset:-6px;outline-width:3px}
+#games strong{display:block;font-size:clamp(29px,8vw,40px);font-weight:900;line-height:1.2;color:#fff;text-shadow:0 2px 0 #0005}#games small{display:block;margin-top:4px;font-size:15px;font-weight:500;color:#ffffffd9;line-height:1.4}
+#games small.on{width:max-content;max-width:100%;margin-top:7px;padding:2px 11px;border-radius:99px;background:#f6dc97;color:#2a1e06;font-weight:700}
+.emb{display:flex;align-items:center;justify-content:center;transition:transform .16s;--w:clamp(58px,min(17vw,11vh),104px);--tw:clamp(46px,min(13.500vw,8.600vh),84px)}.emb .card,.emb .mt{margin:0 calc(var(--w)*-.06);box-shadow:0 5px 12px #0009}
+.emb .mt{box-shadow:0 calc(var(--tw)*.09) 0 #2e8b57,0 calc(var(--tw)*.16) 9px #0009;margin:0 1px}.emb>.a{transform:rotate(-9deg) translateY(3px)}.emb>.b{transform:translateY(-4px)}.emb>.c{transform:rotate(9deg) translateY(3px)}
+.emb .chips{height:clamp(34px,5vh,56px);align-self:end;margin:0 -6px 0 5px;filter:drop-shadow(0 3px 3px #0008)}
+@media(orientation:landscape){#games{grid-template:minmax(300px,1fr)/repeat(4,1fr);gap:0 7px;padding:0}#games button{padding:16px 10px 20px;grid-template:minmax(0,1fr) auto/1fr;justify-items:center;text-align:center;background:var(--weave),radial-gradient(ellipse at 50% 36%,var(--felt1),var(--felt2) 62%,var(--felt3) 118%)}#games button>span:first-child{grid-row:2}#games small.on{margin-inline:auto}
+#games strong{font-size:clamp(24px,3vw,38px)}.emb{--w:clamp(52px,6.200vw,104px);--tw:clamp(44px,5.200vw,84px)}#games button:first-child{padding-left:max(10px,var(--sl))}#games button:last-child{padding-right:max(10px,var(--sr))}}
+@media(orientation:landscape) and (max-height:500px){#games{grid-template-rows:minmax(0,1fr)}#hub{overflow:hidden}#games small{font-size:14px}}
 .mt{position:relative;display:inline-block;flex:none;width:var(--tw);height:calc(var(--tw)*1.34);border-radius:calc(var(--tw)*.12);background:linear-gradient(#fffdf4,#efe9d6);box-shadow:0 calc(var(--tw)*.07) 0 #2e8b57,0 calc(var(--tw)*.11) 2px #0008;font-style:normal;vertical-align:top}
 .mt svg{position:absolute;inset:4% 5%;width:90%;height:92%}.mt.back{background:linear-gradient(#39a269,#1d6b41);box-shadow:0 calc(var(--tw)*.07) 0 #efe9d6,0 calc(var(--tw)*.11) 2px #0008}
 .mt.new{outline:2px solid var(--gold);outline-offset:0}.mt.r{transform:rotate(90deg);margin:0 calc(var(--tw)*.18)}.mt.dora::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px #e39a1b}
-#gl{min-height:100%;display:grid;padding:max(14px,env(safe-area-inset-top)) max(16px,var(--sr)) max(14px,env(safe-area-inset-bottom)) max(16px,var(--sl))}
-#gl>div{margin:auto;width:min(380px,100%);display:grid;gap:14px}#gl h2{margin:0;text-align:center;font-size:clamp(32px,9vmin,46px);font-weight:900;color:#fff;line-height:1.15;text-shadow:0 2px 0 #0006}
-#gl .emb{--w:62px;--tw:50px;height:92px}#gl .main{min-height:58px;font-size:18px;border:2px solid #5a0f16;background:linear-gradient(#d2474f,#a8252f 50%,#8c1a24);box-shadow:inset 0 0 0 1px #ff9aa066,0 3px 8px #0007}
-#gl .main small{display:block;font-size:14px;font-weight:500;line-height:1.35}#gl fieldset{margin:0}#gl legend{color:#fff}#gl p{margin:0;text-align:center;font-size:14px;color:#dbe7dc}#gl .side{display:grid;gap:12px}
+#gl{min-height:100%}.nt{margin:-6px 0 0;text-align:center;font-size:14px;color:#ffffffd0}#gl .emb{--w:clamp(72px,21vmin,130px);--tw:clamp(58px,17vmin,108px)}
 #gt{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;padding:env(safe-area-inset-top) var(--sr) 0 var(--sl);user-select:none;-webkit-user-select:none}
 #gt header{flex-wrap:nowrap;padding:2px 6px;gap:2px 6px}#gt header span{flex:1;font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden}#gt header button{min-height:38px;padding:0 8px;font-size:14px;background:none;border:0;color:#d5d7dc}
 #gt header [aria-pressed=true]{color:var(--gold)}#gt header .bk{color:var(--gold);font-size:16px}
 #gm{position:relative;min-height:0;overflow:hidden}#gh{padding:4px 6px 6px;display:flex;justify-content:center}
 #gf::before{content:none}#gf{position:static;width:auto;background:#17181a;padding:6px 8px max(7px,env(safe-area-inset-bottom));min-height:60px;display:flex;gap:6px;align-items:center;justify-content:center}
-#gf button{min-height:46px;padding:0 14px;font-size:17px;white-space:nowrap}#gf .go{border:2px solid #5a0f16;background:linear-gradient(#d2474f,#a8252f 50%,#8c1a24)}#gf p{margin:0;flex:1;text-align:center;color:var(--mute);font-size:15px;line-height:1.35}#gf p b{color:var(--gold)}
+#gf button{min-height:46px;padding:0 14px;font-size:17px;white-space:nowrap}#gf .go{background:var(--brass);color:#241a05;border-color:#7d5c1c;box-shadow:inset 0 1px 0 #fff8}#gf .ok{background:var(--go);border-color:#0f3d1e;box-shadow:inset 0 1px 0 #ffffff40}#gf p{margin:0;flex:1;text-align:center;color:var(--mute);font-size:15px;line-height:1.35}#gf p b{color:var(--gold)}
 #gf .mt{--tw:21px;margin:0 1px}#gf .grow{flex:1;max-width:210px}
 #gt .av{width:var(--av,46px);height:var(--av,46px);border-radius:50%;padding:2px;background:linear-gradient(#e2e4e8,#777a82);flex:none}#gt .av svg{display:block;width:100%;height:100%;border-radius:50%}
 .res{position:absolute;inset:0;z-index:9;display:grid;background:#000a;overflow:auto;padding:8px}.res>div{margin:auto;width:min(470px,100%);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
 .res h3{margin:0 0 6px;font-size:20px;line-height:1.3;color:var(--gold)}.res .ln{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}.res .ln span:first-child{flex:1}.res p{margin:6px 0;font-size:15px}
-.res .hd{display:flex;flex-wrap:wrap;gap:3px 1px;--tw:clamp(19px,5.4vmin,30px);margin:4px 0 8px}.res .hd s{width:6px}.res .yk{columns:2;column-gap:18px;margin:0 0 8px;font-size:15px}.res .yk div{display:flex;justify-content:space-between;break-inside:avoid}.res .big{font-size:18px;font-weight:900}
-/* 大老二 */
-.b2{height:100%;display:grid;grid-template:"l r" 1fr "c c" auto/1fr 1fr;padding:8px 4px;gap:4px;--w:clamp(34px,min(12.500vw,15vh),76px)}
-.b2 .st{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}.b2 .st:nth-child(1){grid-area:r}.b2 .st:nth-child(2){grid-area:l}.b2 .st:nth-child(3){grid-area:c}.b2 .st{align-self:center}
-.b2 .pl{padding:2px 9px;border-radius:6px;background:linear-gradient(#2d2e31,#161719);text-align:center;font-size:14px;line-height:1.35;font-weight:700;white-space:nowrap;border:2px solid #0000}.b2 .pl small{display:block;font:700 13px/1.3 var(--num);color:var(--blue)}.b2 .on .pl{border-color:#fff;box-shadow:0 0 10px #fff8}
-.b2 .hh{display:flex;flex-direction:column;align-items:center;gap:4px}.b2 .ct{color:var(--gold)}.b2 .ct.few{color:#ff6b6b}.b2 .sh{min-height:calc(var(--w)*1.46);display:flex;justify-content:center;align-items:center}.b2 .sh .card+.card{margin-left:calc(var(--w)*-.5)}.b2 .sh .ps{padding:1px 14px;border-radius:99px;background:#0009;color:#cfd3da;font-weight:700}.b2 .sh.top .card{box-shadow:0 0 0 2px var(--gold),0 0 10px var(--gold)}
-#gh{flex-direction:column;align-items:center}#gh .bh{display:flex;--w:min(76px,17vh,calc((100vw - 20px)/(var(--n)*.6 + .4)));padding-top:14px}#gh .bh+.bh{padding-top:4px;margin-top:-8px}#gh .bh .card{cursor:pointer;transition:transform .12s;box-shadow:-2px 1px 5px #0008,inset 0 0 0 1px #ffffff30}#gh .bh .card+.card{margin-left:calc(var(--w)*-.4)}#gh .bh .card.up2{transform:translateY(-12px);box-shadow:0 0 0 2px var(--gold)}
+.res .hd{display:flex;flex-wrap:wrap;gap:3px 1px;--tw:clamp(19px,5.4vmin,30px);margin:4px 0 8px}.res .hd s{width:6px}.res .tn .hd{--tw:19px;margin:2px 0 4px}.res .tn p{margin:4px 0 0}.res .yk{columns:2;column-gap:18px;margin:0 0 8px;font-size:15px}.res .yk div{display:flex;justify-content:space-between;break-inside:avoid}.res .big{font-size:18px;font-weight:900}
+/* 大老二：對手在上，目前最大的一手放在桌子中央 */
+.b2{height:100%;display:grid;grid-template:"l r" auto "c c" minmax(0,1fr) "m m" auto/1fr 1fr;padding:12px 10px 6px;gap:8px}
+.b2 .st{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:2px 9px;padding:9px 10px;border-radius:12px;background:#0005;border:2px solid #0000;font-weight:700;line-height:1.3}.b2 .st .av{grid-row:1/3;--av:52px}.b2 .st.on{border-color:var(--gold);background:#0007}
+.b2 .st:nth-child(1){grid-area:r}.b2 .st:nth-child(2){grid-area:l}.b2 .nm{font-size:17px;white-space:nowrap}.b2 .nm small{margin-left:6px;font:700 15px var(--num);color:#9ed3f7}.b2 .ct{display:flex;align-items:center;gap:7px;font-size:15px;white-space:nowrap}.b2 .ct.few{color:#ffb4a8}
+.fanb{display:flex}.fanb i{width:13px;height:19px;border-radius:2px;background:linear-gradient(135deg,#a33d44,#7c252c);box-shadow:inset 0 0 0 1px #e0a0a4,-1px 0 2px #0008}.fanb i+i{margin-left:-9.500px}
+.b2 .ps{display:inline-block;margin-left:auto;padding:0 9px;border-radius:99px;background:#000a;color:#d5d7dc;font-size:14px;line-height:22px}
+.b2 .ce{grid-area:c;display:grid;place-content:center;justify-items:center;gap:10px;--w:clamp(46px,min(17vw,15vh),104px)}.b2 .ce p{margin:0;font-size:17px;font-weight:700;color:#ffffffe6}.b2 .ce p b{color:var(--gold)}.b2 .ce>div{display:flex}.b2 .ce .card{box-shadow:0 5px 14px #0009,inset 0 0 0 1px #ffffff30}.b2 .ce .card+.card{margin-left:calc(var(--w)*-.12)}
+.b2 .ce .no{width:calc(var(--w)*2.600);height:calc(var(--w)*1.42);border:2px dashed #ffffff40;border-radius:10px}
+.b2 .mi{grid-area:m;justify-self:center;display:flex;gap:12px;align-items:center;padding:3px 16px;border-radius:99px;background:#0006;border:2px solid #0000;font-size:16px;font-weight:700;line-height:1.5}.b2 .mi.on{border-color:var(--gold)}.b2 .mi small{font:700 16px var(--num);color:#9ed3f7}
+.seen{display:grid;grid-template-columns:auto repeat(13,1fr);gap:3px;margin:0 0 12px;font:700 15px/28px var(--num);text-align:center}.seen span{border-radius:3px;background:var(--ivory);color:#17181c}.seen span.r{color:#b8252f}.seen span.x{background:#0000;color:#6b6e75;text-decoration:line-through}.seen svg{width:17px;height:28px;margin-right:4px;display:block}
+#gh{flex-direction:column;align-items:center}#gh .bh{display:flex;--w:min(96px,17vh,calc((100vw - 20px)/(var(--n)*.6 + .4)));padding-top:14px}#gh .bh+.bh{padding-top:4px;margin-top:-8px}#gh .bh .card{cursor:pointer;transition:transform .12s;box-shadow:-2px 1px 5px #0008,inset 0 0 0 1px #ffffff30}#gh .bh .card+.card{margin-left:calc(var(--w)*-.4)}#gh .bh .card.up2{transform:translateY(-12px);box-shadow:0 0 0 2px var(--gold)}
+@media(orientation:landscape){.b2{grid-template:"l c r" minmax(0,1fr) "l m r" auto/minmax(170px,1fr) minmax(0,2.200fr) minmax(170px,1fr);padding:8px 10px 4px}.b2 .st{align-self:center}.b2 .ce{--w:clamp(46px,min(9vw,17vh),112px)}}
+@media(orientation:portrait) and (max-height:700px){#gt.e #gh{display:none}}
+@media(min-width:700px) and (min-height:600px){.b2 .st{padding:14px 16px;gap:4px 14px}.b2 .st .av{--av:76px}.b2 .nm{font-size:22px}.b2 .nm small{font-size:20px}.b2 .ct{font-size:18px;gap:10px}.fanb i{width:19px;height:28px}.fanb i+i{margin-left:-14px}.b2 .ce p{font-size:21px}.b2 .mi{font-size:19px;padding:5px 22px}.b2 .mi small{font-size:19px}
+#gt header button,#gt header span{font-size:16px}#gt header .bk{font-size:18px}#gf button{min-height:54px;font-size:19px;padding:0 24px}#gf p{font-size:17px}.res>div{width:min(560px,100%);padding:20px 24px;font-size:18px}.res h3{font-size:25px}.res .ln{padding:8px 0}}
+@media(orientation:portrait) and (min-width:700px){#games strong{font-size:54px}#games small{font-size:20px}#games button{padding-left:7vw;padding-right:7vw}.emb{--w:120px;--tw:96px}.emb .chips{height:64px}.b2{padding:16px}.b2 .ce{--w:128px}}
 /* 麻將：中央面板，四家牌河朝向各家；所有尺寸以 --u（牌河一張牌的寬）計算 */
 .mj{position:absolute;inset:0;--u:20px}.bd{position:absolute;left:50%;top:var(--cy);width:0;height:0;--tw:var(--u)}
+.bd::before{content:"";position:absolute;left:calc(var(--u)*-8.72);top:calc(var(--u)*-8.72);width:calc(var(--u)*17.440);height:calc(var(--u)*17.440);border-radius:calc(var(--u)*.7);background:#0000001f;box-shadow:inset 0 0 0 1px #e8c06a59,inset 0 0 calc(var(--u)*1.500) #0005}#gt.m .bd::before{height:calc(var(--u)*16.200);left:calc(var(--u)*-8.9);width:calc(var(--u)*17.800)}
 .se{position:absolute;width:0;height:0}.se>*{position:absolute}.rv{left:calc(var(--u)*-3);top:calc(var(--u)*3.18)}.rv>div{display:flex;height:calc(var(--u)*1.32);white-space:nowrap}
 .hr2{left:calc(var(--u)*-8.6);width:calc(var(--u)*17.2);top:calc(var(--u)*7.45);display:flex;justify-content:center;align-items:flex-end;gap:calc(var(--u)*.3);--tw:calc(var(--u)*.74)}.hr2>span{display:flex}.hr2 .bk2{--tw:calc(var(--u)*.6)}
 .st2{left:calc(var(--u)*-1.6);top:calc(var(--u)*2.68);width:calc(var(--u)*3.2);height:calc(var(--u)*.24);border-radius:9px;background:radial-gradient(circle,#c4232b 0 22%,#0000 24%) center/calc(var(--u)*.5) 100% no-repeat,#fffdf4;box-shadow:0 1px 2px #000}
@@ -81,19 +98,17 @@ const CSS = `
 .in{position:absolute;left:0;right:0;top:6px;display:flex;align-items:center;justify-content:center;gap:4px 14px;font-size:14px;font-weight:700;line-height:1.3;--tw:20px}.in span{display:flex;align-items:center;gap:2px}.in b{color:var(--gold)}
 #gh .mh{display:flex;flex-wrap:wrap;justify-content:center;gap:7px 1px;--tw:min(48px,calc((100vw - 26px)/var(--n)));padding-top:8px}#gh .mh .mt{cursor:pointer;transition:transform .1s}#gh .mh .mt.up2{transform:translateY(-8px);outline:2px solid var(--gold)}#gh .mh .mt.no{filter:brightness(.55)}#gh .mh .dr{margin-left:9px}
 @media(orientation:landscape){
-#hub>div{width:min(860px,100%)}#games{grid-template-columns:repeat(4,1fr)}
 #gt.m{grid-template-rows:minmax(0,1fr) auto;position:relative}#gt.m header{position:absolute;z-index:6;left:var(--sl);right:var(--sr);top:env(safe-area-inset-top);background:none;border:0;box-shadow:none;pointer-events:none}#gt.m header button{pointer-events:auto}
 #gt.m .in{right:auto;left:14px;top:48px;flex-direction:column;align-items:flex-start;--tw:clamp(22px,5.5vh,34px)}#gt.m #gh{padding-bottom:max(6px,env(safe-area-inset-bottom))}
 #gt.m #gf{position:absolute;z-index:6;right:calc(var(--sr) + 10px);bottom:calc(var(--hh) + 8px);width:var(--fw);min-height:0;padding:0;background:none;flex-wrap:wrap;justify-content:flex-end}#gt.m #gf p{flex:1 1 100%;text-align:right;color:#dbe7dc;text-shadow:0 1px 3px #000}#gt.m.e #gh{display:none}#gt.m.e #gf{position:static;width:auto;background:#17181a;justify-content:center;padding:4px 8px max(6px,env(safe-area-inset-bottom))}
-#gt.m .p0,#gt.m .p1,#gt.m .p3{flex-direction:row;text-align:left;gap:6px;width:auto;height:auto;--av:clamp(34px,calc(var(--u)*1.9),72px);justify-content:flex-start}#gt.m .pt small{white-space:nowrap}#gt.m .p1{left:calc(var(--u)*8.9);top:calc(var(--u)*-1.5)}#gt.m .p0,#gt.m .p3{left:auto;right:calc(var(--u)*8.9);flex-direction:row-reverse;text-align:right}#gt.m .p3{top:calc(var(--u)*-1.5)}#gt.m .p0{top:calc(var(--u)*4)}#gt.m .res>div{width:min(520px,100%)}#gh .mh{flex-wrap:nowrap;align-items:flex-end;--tw:min(64px,calc((100vw - 60px)/18.500),calc(12.500vh/1.34*1.1))}#gh .my{display:flex;gap:8px;margin-left:14px;--tw:min(48px,calc((100vw - 60px)/23),calc(9.500vh/1.34*1.1))}#gh .my span{display:flex}
+#gt.m .p0,#gt.m .p1,#gt.m .p3{flex-direction:row;text-align:left;gap:6px;width:max-content;height:auto;--av:clamp(34px,calc(var(--u)*1.9),72px);justify-content:flex-start}#gt.m .pt small{white-space:nowrap}#gt.m .p1{left:calc(var(--u)*8.9);top:calc(var(--u)*-1.5)}#gt.m .p0,#gt.m .p3{left:auto;right:calc(var(--u)*8.9);flex-direction:row-reverse;text-align:right}#gt.m .p3{top:calc(var(--u)*-1.5)}#gt.m .p0{top:calc(var(--u)*4)}#gt.m .res>div{width:min(520px,100%)}#gh .mh{flex-wrap:nowrap;align-items:flex-end;--tw:min(64px,calc((100vw - 60px)/18.500),calc(12.500vh/1.34*1.1))}#gh .my{display:flex;gap:8px;margin-left:14px;--tw:min(48px,calc((100vw - 60px)/23),calc(9.500vh/1.34*1.1))}#gh .my span{display:flex}
 }
 @media(orientation:landscape) and (max-height:500px){
-#gt.m .res .sr{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}.res .ln{padding:2px 0}.res h3{margin:0}.res .hd{margin:2px 0 4px}.res .yk{margin-bottom:4px;columns:3}.res p{margin:3px 0}.res>div{padding:8px 14px}.b2 .hh{flex-direction:row}#hub h2{font-size:24px;margin-bottom:10px}#games button{min-height:158px}#hub p{margin-top:10px}
-#gl>div{width:min(720px,100%);grid-template-columns:1fr 1.2fr;gap:8px 28px;align-items:center}#gl .side{grid-column:2;grid-row:1/5;gap:8px}#gl .emb{align-self:end}#gl .main{min-height:50px}
-.b2{padding:4px;grid-template:"l c r" 1fr/1fr 1fr 1fr}.b2 .st{align-self:center}#gt .b2 .av{--av:36px}#gh{padding:0 6px 4px}#gf{min-height:54px;padding-top:4px}#gf button{min-height:44px}#gt header button{min-height:34px}
+.b2{grid-template:"l c r" minmax(0,1fr) "m c r" auto/minmax(168px,1fr) minmax(0,2.200fr) minmax(168px,1fr);padding:4px 10px;gap:4px 8px}.b2 .ce{--w:clamp(44px,16.500vh,62px);gap:4px}.b2 .ce p{font-size:16px;line-height:1.35}.b2 .mi{padding:1px 14px;gap:9px}.b2 .st .av{--av:44px}
+#gt.m .res .sr{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}.res .ln{padding:2px 0}.res h3{margin:0}.res .hd{margin:2px 0 4px}.res .yk{margin-bottom:4px;columns:3}.res p{margin:3px 0}.res{padding:3px}.res>div{padding:6px 14px}#gh{padding:0 6px 4px}#gf{min-height:54px;padding-top:4px}#gf button{min-height:44px}#gt header button{min-height:34px}
 #gh .mh{padding-top:9px}
 }
-@media(min-width:700px) and (min-height:600px){.in{font-size:17px;--tw:28px}#gt .b2 .av{--av:74px}.b2 .pl{font-size:17px}.b2 .pl small{font-size:16px}#gt header button,#gt header span{font-size:16px}}
+@media(min-width:700px) and (min-height:600px){.in{font-size:17px;--tw:28px}#gt header button,#gt header span{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.cry span{animation-duration:.01s;opacity:1}}`;
 
 const RULES = {
@@ -108,24 +123,24 @@ const save = () => { if (cur) slot(cur).g = g; try { localStorage.setItem(KEY, J
 const active = k => { const x = slot(k).g; return x && x.phase !== 'over' ? x : null; };
 const where = x => x.game === 'bigtwo' ? `第 ${x.round} 局，共 ${x.rounds} 局` : `${roundName(x)}${x.honba ? `，${x.game === 'jp' ? `${x.honba} 本場` : `連莊 ${x.honba} 次`}` : ''}`;
 const roundName = x => `${M.WIND[x.wind]}${x.game === 'jp' ? '' : '風'}${'一二三四'[(x.dealer - x.first + 4) % 4]}局`;
-const EMB = { poker: () => T().parse('sA sK hA').map(c => T().cardHTML(c)).join(''), bigtwo: () => T().parse('c3 h2 s2').map(c => T().cardHTML(c)).join(''), jp: () => [31, 13, 33].map((t, i) => `<i class="mt"><svg><use href="#mj${i === 1 ? 'r' : ''}${t}"/></svg></i>`).join(''), tw: () => [27, 34, 32].map(t => `<i class="mt"><svg><use href="#mj${t}"/></svg></i>`).join('') };
+const cd = l => T().parse(l).map((c, i) => T().cardHTML(c, 'abc'[i])).join(''), mj = l => l.map(([t, r]) => `<i class="mt"><svg><use href="#mj${r ? 'r' : ''}${t}"/></svg></i>`).join('');
+const EMB = { poker: () => T().parse('sA hK').map((c, i) => T().cardHTML(c, 'ac'[i])).join('') + T().chips(125), bigtwo: () => cd('d2 h2 s2'), jp: () => mj([[31], [13, 1], [33]]), tw: () => mj([[27], [34], [32]]) };
 function hub() {
   clearTimeout(timer); cur = ''; $('gx').hidden = true; $('hub').hidden = false;
-  const pk = T().poker(), card = (k, name, sub, on) => `<button data-g="${k}"><div class="emb" aria-hidden="true">${EMB[k]()}</div><span>${name}</span><small class="${on ? 'on' : ''}">${on ? `繼續：${on}` : sub}</small></button>`;
+  const pk = T().poker(), card = (k, name, sub, on) => `<button data-g="${k}" data-k="${k}"><span><strong>${name}</strong><small class="${on ? 'on' : ''}">${on ? `繼續 ${on}` : sub}</small></span><span class="emb" aria-hidden="true">${EMB[k]()}</span></button>`;
   $('games').innerHTML = card('poker', '德州撲克', '現金桌與錦標賽', pk) + Object.entries(GAMES).map(([k, v]) => { const a = active(k); return card(k, v.name, v.sub, a && where(a)); }).join('');
 }
 function open(k, play) {
   $('hub').hidden = true;
   if (k === 'poker') { cur = ''; $('gx').hidden = true; return T().home(); }
-  cur = k; g = slot(k).g; $('gx').hidden = false; play && active(k) ? table() : lobby();
+  cur = k; $('gx').dataset.k = k; g = slot(k).g; $('gx').hidden = false; play && active(k) ? table() : lobby();
 }
 const seg = (name, list, v) => `<div class="seg">${list.map(([x, a, b]) => `<label><input type="radio" name="g-${name}" value="${x}" ${x === v ? 'checked' : ''}><span>${a}${b ? `<small>${b}</small>` : ''}</span></label>`).join('')}</div>`;
 function lobby() {
   clearTimeout(timer); const s = slot(cur), G = GAMES[cur], a = active(cur);
-  $('gx').innerHTML = `<div id="gl"><div><div class="emb" aria-hidden="true">${EMB[cur]()}</div><h2>${G.name}</h2><div class="side">${a ? `<button class="main" data-a="cont">繼續牌局<small>${where(a)}</small></button>` : ''}
-<fieldset><legend>${cur === 'bigtwo' ? '局數' : '長度'}</legend>${seg('rounds', G.rounds, s.cfg.rounds)}</fieldset>
-<button class="${a ? '' : 'main'}" data-a="new">開始新局${a ? '（清除目前牌局）' : ''}</button><div class="row"><button data-a="hub">‹ 選遊戲</button><button data-a="rule">規則</button></div></div>
-<p>${s.stat.n ? `打完 ${s.stat.n} 場，拿過 ${s.stat.w} 次第一` : G.sub}</p></div></div>`;
+  $('gx').innerHTML = `<div id="gl" class="lob"><button class="bkl" data-a="hub">‹ 選遊戲</button><div><div class="hero"><div class="emb" aria-hidden="true">${EMB[cur]()}</div><h2>${G.name}</h2><p>${s.stat.n ? `打完 ${s.stat.n} 場，拿過 ${s.stat.w} 次第一` : G.sub}</p></div>
+<div class="acts">${a ? `<button class="main" data-a="cont">繼續牌局<small>${where(a)}</small></button>` : ''}<fieldset><legend>${a ? '新局的' : ''}${cur === 'bigtwo' ? '局數' : '長度'}</legend>${seg('rounds', G.rounds, s.cfg.rounds)}</fieldset>
+<button class="${a ? '' : 'main'}" data-a="new">開始新局</button>${a ? '<p class="nt">開始新局會清除目前的牌局</p>' : ''}<button data-a="rule">規則</button></div></div></div>`;
 }
 function begin() {
   const s = slot(cur); s.cfg.rounds = +document.querySelector('[name=g-rounds]:checked').value;
@@ -136,7 +151,7 @@ function begin() {
 const name = p => p ? T().who(g.who[p - 1]).name : '你', av = p => `<div class="av">${T().face(p ? g.who[p - 1] : -1, 'g' + p)}</div>`;
 function table() {
   sel = []; tip = ''; pickRiichi = false; last = '';
-  $('gx').innerHTML = `<div id="gt"><header><button class="bk" data-a="lobby">‹ 大廳</button><span id="gi"></span>${cur === 'bigtwo' ? '' : '<button data-a="quiet">不吃碰</button>'}<button data-a="fast">快速</button><button data-a="sound">音效</button><button data-a="rule">規則</button></header><main id="gm"></main><div id="gh"></div><footer id="gf"></footer></div>`;
+  $('gx').innerHTML = `<div id="gt"><header><button class="bk" data-a="lobby">‹ 大廳</button><span id="gi"></span>${cur === 'bigtwo' ? '<button data-a="seen">出過的牌</button>' : '<button data-a="quiet">不吃碰</button>'}<button data-a="fast">快速</button><button data-a="sound">音效</button><button data-a="rule">規則</button></header><main id="gm"></main><div id="gh"></div><footer id="gf"></footer></div>`;
   loop();
 }
 function over() { if (g.phase === 'over' && !g.counted) { g.counted = true; const s = slot(cur).stat; s.n++; if (g.score[0] === Math.max(...g.score)) s.w++; } }
@@ -153,10 +168,10 @@ function loopB() {
   later(() => { const m = B.decide(g); if (m) { B.play(g, m.cards); SND.card(); } else { B.pass(g); SND.check(); } if (g.phase !== 'play' && g.result.winner === 0) SND.win(.2); else if (g.turn === 0 && g.phase === 'play') SND.turn(); loop(); }, 750 + Math.random() * 450);
 }
 function drawB() {
-  flags(); $('gi').textContent = `第 ${g.round} 局，共 ${g.rounds} 局`;
-  const st = p => { const n = g.hands[p].length, s = g.shown[p]; return `<div class="st ${g.phase === 'play' && g.turn === p ? 'on' : ''}">${p ? `<div class="hh">${av(p)}<div class="pl">${name(p)} <span class="ct ${n <= 3 ? 'few' : ''}">剩 ${n} 張</span><small>${fmt(g.score[p])} 分</small></div></div>` : ''}<div class="sh ${g.last && g.lastBy === p ? 'top' : ''}">${s === 'pass' ? '<span class="ps">過</span>' : s ? s.map(pc).join('') : ''}</div>${p ? '' : `<div class="pl">你 <small>${fmt(g.score[0])} 分</small></div>`}</div>`; };
-  $('gm').innerHTML = `<div class="b2">${[1, 2, 0].map(st).join('')}</div>${g.phase === 'play' ? '' : endB()}`;
-  const h = g.hands[0], two = innerHeight > innerWidth && h.length > 9, n = two ? Math.ceil(h.length / 2) : h.length;
+  flags(); $('gi').textContent = `第 ${g.round}/${g.rounds} 局`;
+  const st = p => { const n = g.hands[p].length; return `<div class="st ${g.phase === 'play' && g.turn === p ? 'on' : ''}">${av(p)}<div class="nm">${name(p)}<small>${fmt(g.score[p])} 分</small></div><div class="ct ${n <= 3 ? 'few' : ''}"><span class="fanb">${'<i></i>'.repeat(n)}</span>${n} 張${g.passed[p] ? '<span class="ps">過</span>' : ''}</div></div>`; };
+  $('gm').innerHTML = `<div class="b2">${st(1)}${st(2)}<div class="ce">${g.last ? `<p><b>${name(g.lastBy)}</b>出${B.KIND[g.last.kind]}</p><div>${g.last.cards.map(pc).join('')}</div>` : `<div class="no"></div><p>${name(g.turn)}先出</p>`}</div><div class="mi ${g.phase === 'play' && g.turn === 0 ? 'on' : ''}">你<small>${fmt(g.score[0])} 分</small><span>${g.hands[0].length} 張</span>${g.passed[0] ? '<span class="ps">過</span>' : ''}</div></div>${g.phase === 'play' ? '' : endB()}`;
+  const h = g.hands[0], two = innerHeight > innerWidth && innerWidth < 700 && h.length > 9, n = two ? Math.ceil(h.length / 2) : h.length;
   $('gh').innerHTML = [h.slice(0, n), h.slice(n)].filter(x => x.length).map(l => `<div class="bh" style="--n:${Math.max(8, n)}">${l.map(c => pc(c).replace('class="card', `data-c="${c}" role="button" aria-pressed="${sel.includes(c)}" class="${sel.includes(c) ? 'up2 ' : ''}card`)).join('')}</div>`).join('');
   const my = g.phase === 'play' && g.turn === 0, can = my && B.moves(g).length, m = B.classify(sel);
   $('gf').innerHTML = g.phase !== 'play' ? `<button class="go grow" data-a="next">${g.phase === 'over' ? '再玩一場' : '下一局'}</button>`
@@ -176,8 +191,9 @@ function loopM() {
   if (g.phase === 'claim') {
     for (const p of [1, 2, 3]) if (g.claims?.[p] && !g.say[p]) M.answer(g, p, M.decideClaim(g, p));
     if (g.phase === 'claim' && g.claims[0] && !g.claims[0].ron && slot(cur).quiet) M.answer(g, 0, { a: 'pass' });
-    if (g.phase !== 'claim') return later(loop, fresh ? 420 : 60), drawM(fresh, true);
-    shownAt = performance.now(); SND.turn(); return drawM(fresh);
+    if (g.phase !== 'claim' && (CRY[g.ev?.a] && g.ev.a !== 'riichi' || g.result)) return later(loop, fresh ? 420 : 60), drawM(fresh, true);
+    if (g.phase === 'claim') {
+    shownAt = performance.now(); SND.turn(); return drawM(fresh); } // 沒人要就直接輪下一家，停頓長短不會透露誰能吃碰
   }
   drawM(fresh);
   if (g.phase !== 'discard') return;
@@ -202,7 +218,7 @@ function size() { // 依剩下的空間決定牌的大小
 function drawM(fresh, wait) {
   flags(); const end = g.phase === 'done' || g.phase === 'over', o = !end && !wait && g.phase === 'discard' && g.turn === 0 ? M.selfOptions(g, 0) : null;
   const dora = g.dora.map(d => M.nextDora(M.T(d)));
-  $('gt').className = flat() ? `m${end ? ' e' : ''}` : '';
+  $('gt').className = (flat() ? 'm' : '') + (end ? ' e' : '');
   const left = Math.max(0, g.wall.length - (jp() ? 0 : 16)), extra = g.honba ? `<div>${jp() ? `${g.honba} 本場` : `連莊 ${g.honba}`}</div>` : '', c = fresh && CRY[g.ev?.a] && g.ev.p !== undefined ? g.ev : null, at = c && [[0, 5], [5, 0], [0, -5], [-5, 0]][c.p];
   $('gm').innerHTML = `<div class="mj"><div class="in">${jp() ? `<span>寶牌指示 ${g.dora.map(d => tile(d)).join('')}</span>${g.sticks ? `<span>立直棒 <b>${g.sticks}</b></span>` : ''}` : `<span>底 <b>${M.STAKE.base}</b></span><span>每台 <b>${M.STAKE.tai}</b></span>`}</div>
 <div class="bd"><div class="cp"><div class="cm"><b>${roundName(g)}</b>${extra}<div>剩 ${left} 張</div></div></div>${[0, 1, 2, 3].map(p => seatHTML(p, end) + plate(p)).join('')}${c ? `<div class="cry" style="left:calc(var(--u)*${at[0]});top:calc(var(--u)*${at[1]})"><span>${CRY[c.a]}</span></div>` : ''}</div></div>${end ? endM() : ''}`;
@@ -216,18 +232,18 @@ function foot(o, end, wait) {
   if (end) return `<button class="go grow" data-a="next">${g.phase === 'over' ? '再玩一場' : '下一局'}</button>`;
   if (g.phase === 'claim' && g.claims?.[0] && !g.say[0] && !wait) {
     const c = g.claims[0], ts = l => l.map(id => tile(id)).join('');
-    return `${c.ron ? `<button class="go" data-a="ron">${jp() ? '榮和' : '胡'}</button>` : ''}${c.pon ? '<button data-a="pon">碰</button>' : ''}${c.kan ? '<button data-a="ckan">槓</button>' : ''}${c.chi.map((u, i) => `<button data-a="chi" data-i="${i}">吃 ${ts(u)}</button>`).join('')}<button data-a="skip">過</button>`;
+    return `${c.ron ? `<button class="go" data-a="ron">${jp() ? '榮和' : '胡'}</button>` : ''}${c.pon ? '<button class="ok" data-a="pon">碰</button>' : ''}${c.kan ? '<button class="ok" data-a="ckan">槓</button>' : ''}${c.chi.map((u, i) => `<button class="ok" data-a="chi" data-i="${i}">吃 ${ts(u)}</button>`).join('')}<button data-a="skip">過</button>`;
   }
   if (!o) { const w = g.waits[0]; return `<p>${w.length && g.turn !== 0 ? `聽 <b>${names(w)}</b>${M.furiten(g, 0) ? '（振聽，只能自摸）' : ''}` : g.phase === 'discard' && g.turn ? `輪到${name(g.turn)}` : ''}</p>`; }
   if (pickRiichi) return `<p>${tip || '選一張打出並立直'}</p>${sel.length ? '<button class="go" data-a="drop">立直</button>' : ''}<button data-a="unriichi">取消</button>`;
   let msg = '點牌選取，再點一次打出';
   if (sel.length) { const c = M.count(g.hands[0]); c[sel[0] >> 2]--; const w = M.waits(g, 0, c); msg = w.length ? `打出後聽 <b>${names(w)}</b>` : `打出 ${M.tname(sel[0] >> 2)}`; }
   if (g.riichi[0]) msg = o.tsumo ? '' : '立直中';
-  return `${o.tsumo ? '<button class="go" data-a="tsumo">自摸</button>' : ''}${o.riichi.length ? '<button data-a="riichi">立直</button>' : ''}${o.kans.map((k, i) => `<button data-a="kan" data-i="${i}">槓 ${M.tname(k.t)}</button>`).join('')}${msg ? `<p>${msg}</p>` : ''}${g.riichi[0] ? '<button data-a="drop">打出</button>' : sel.length ? '<button class="go" data-a="drop">打出</button>' : ''}`;
+  return `${o.tsumo ? '<button class="go" data-a="tsumo">自摸</button>' : ''}${o.riichi.length ? '<button class="go" data-a="riichi">立直</button>' : ''}${o.kans.map((k, i) => `<button class="ok" data-a="kan" data-i="${i}">槓 ${M.tname(k.t)}</button>`).join('')}${msg ? `<p>${msg}</p>` : ''}${g.riichi[0] ? '<button data-a="drop">打出</button>' : sel.length ? '<button class="go" data-a="drop">打出</button>' : ''}`;
 }
 function endM() {
   const r = g.result, rows = (g.phase === 'over' ? rank() : [0, 1, 2, 3]).map(p => `<div class="ln"><span>${name(p)}</span>${sign(r.gain[p] + (r.p === p ? (r.sticks || 0) * 1000 : 0))}<span>共 ${fmt(g.score[p])}</span></div>`).join(''), fin = g.phase === 'over' ? `，${name(rank()[0])}第一` : '';
-  if (r.type === 'draw') return `<div class="res"><div><h3>流局${fin}</h3>${r.ten.map(p => `<p>${name(p)}聽 ${names(g.waits[p])}</p><div class="hd">${g.hands[p].map(id => tile(id)).join('')}</div>`).join('') || '<p>沒有人聽牌</p>'}<div class="sr">${rows}</div></div></div>`;
+  if (r.type === 'draw') return `<div class="res"><div><h3>流局${fin}</h3>${r.ten.length ? `<div class="sr tn">${r.ten.map(p => `<div><p>${name(p)}聽 ${names(g.waits[p])}</p><div class="hd">${g.hands[p].map(id => tile(id)).join('')}</div></div>`).join('')}</div>` : '<p>沒有人聽牌</p>'}<div class="sr">${rows}</div></div></div>`;
   const h = [...g.hands[r.p]]; if (r.type === 'tsumo') h.splice(h.indexOf(r.id), 1); h.sort((a, b) => a - b);
   const what = jp() ? `${r.yakuman ? '' : `${r.han} 翻 ${r.fu} 符　`}${r.limit ? r.limit + '　' : ''}${fmt(r.points)} 點` : `${r.tai} 台　${fmt(r.points)}`;
   return `<div class="res"><div><h3>${name(r.p)}${r.type === 'tsumo' ? '自摸' : jp() ? '榮和' : '胡牌'}${r.type === 'ron' ? `，${name(r.from)}放槍` : ''}${fin}</h3><div class="hd">${h.map(id => tile(id)).join('')}<s></s>${tile(r.id, 'new')}${g.melds[r.p].map(m => '<s></s>' + m.tiles.map(id => tile(id)).join('')).join('')}</div>
@@ -243,6 +259,10 @@ const say = a => { if (g.phase !== 'claim' || !g.claims?.[0] || performance.now(
 const ACT = {
   hub, lobby: () => { save(); lobby(); }, cont: () => table(), new: begin,
   rule: () => { $('gd').querySelector('h2').textContent = `${GAMES[cur].name}規則`; $('gr').innerHTML = RULES[cur]; $('gd').showModal(); $('gd').scrollTop = 0; },
+  seen: () => { // 電腦會記牌，你也看得到
+    $('gd').querySelector('h2').textContent = '出過的牌'; const out = new Set(g.seen), N = ['3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A', '2'];
+    $('gr').innerHTML = `<p>劃掉的是已經出過的牌，亮的還在三個人手上（包含你的）。</p><div class="seen">${[3, 2, 1, 0].map(q => `<svg viewBox="0 0 24 24" style="color:${q === 1 || q === 2 ? '#ff8d95' : '#f1f2f4'}"><use href="#s${q}"/></svg>${N.map((n, i) => `<span class="${out.has(i * 4 + q) ? 'x' : q === 1 || q === 2 ? 'r' : ''}">${n}</span>`).join('')}`).join('')}</div>`; $('gd').showModal(); $('gd').scrollTop = 0;
+  },
   fast: () => { T().toggle('fast'); flags(); }, sound: () => { T().toggle('sound'); flags(); }, quiet: () => { const s = slot(cur); s.quiet = !s.quiet; flags(); save(); if (g.phase === 'claim') loop(); },
   next: () => { if (g.phase === 'over') return lobby(); sel = []; g.game === 'bigtwo' ? B.deal(g) : M.nextHand(g); SND.card(); loop(); },
   pass: () => { if (g.turn || !g.last) return; sel = []; tip = ''; B.pass(g); SND.check(); loop(); },
@@ -254,7 +274,7 @@ const ACT = {
 };
 function init() {
   document.head.insertAdjacentHTML('beforeend', `<style>${CSS}</style>`);
-  document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${symbols()}</svg><section id="hub" aria-label="遊戲大廳"><div><h2>選一個遊戲</h2><div id="games"></div><p>每個遊戲的進度分開保存，可以隨時換著玩</p></div></section><section id="gx" hidden></section><dialog id="gd"><h2></h2><div id="gr"></div><button>關閉</button></dialog>`);
+  document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${symbols()}</svg><section id="hub" aria-label="遊戲大廳"><h2>選一個遊戲</h2><div id="games"></div></section><section id="gx" hidden></section><dialog id="gd"><h2></h2><div id="gr"></div><button>關閉</button></dialog>`);
   try { db = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { db = {}; }
   $('hub').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (b) open(b.dataset.g); });
   $('gd').querySelector('button').onclick = () => $('gd').close();

@@ -29,7 +29,13 @@ function suitTable(c, o) {
   if (memo.size > 60000) memo.clear();
   memo.set(key, best); return best;
 }
-function shanten(c, need, special) { // -1 是和牌、0 是聽牌
+function shanten(c, need, special) { // -1 是和牌、0 是聽牌；要等的牌四張全在自己手上不算聽牌
+  const s = steps(c, need, special);
+  if (s || !c.includes(4) || sum(c) % 3 !== 1) return s;
+  for (let t = 0; t < 34; t++) if (c[t] < 4) { c[t]++; const w = steps(c, need, special) === -1; c[t]--; if (w) return 0; }
+  return 1;
+}
+function steps(c, need, special) {
   let dp = Array(12).fill(-1); dp[0] = 0;
   const join = tb => { const n = Array(12).fill(-1); for (let x = 0; x < 12; x++) if (dp[x] >= 0) for (let y = 0; y < 12; y++) if (tb[y] >= 0) { const m = Math.min(5, (x >> 1) + (y >> 1)), p = (x & 1) + (y & 1); if (p < 2) n[m * 2 + p] = Math.max(n[m * 2 + p], dp[x] + tb[y]); } dp = n; };
   join(suitTable(c, 0)); join(suitTable(c, 9)); join(suitTable(c, 18));
@@ -49,7 +55,8 @@ const special = (g, p) => g.game === 'jp' && !g.melds[p].length;
 const sh = (g, p, c) => shanten(c, NEED(g) - g.melds[p].length, special(g, p));
 function waits(g, p, c = count(g.hands[p])) {
   if (sh(g, p, c) !== 0) return [];
-  const w = []; for (let t = 0; t < 34; t++) if (c[t] < 4) { c[t]++; if (sh(g, p, c) === -1) w.push(t); c[t]--; }
+  const w = [], out = count(g.melds[p].flatMap(m => m.tiles)); // 吃碰出去的也算自己用掉的
+  for (let t = 0; t < 34; t++) if (c[t] + out[t] < 4) { c[t]++; if (sh(g, p, c) === -1) w.push(t); c[t]--; }
   return w;
 }
 // 和牌拆解：列出所有「面子＋雀頭」的組法
