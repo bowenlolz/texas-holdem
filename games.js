@@ -119,7 +119,7 @@ const CSS = `
 @media(prefers-reduced-motion:reduce){.cry span{animation-duration:.01s;opacity:1}}`;
 
 const RULES = {
-  bigtwo: `<p>三個人各拿 17 張牌，剩下一張給拿到梅花 3 的人，先出完的人贏。拿到梅花 3 的人先出，第一手必須包含梅花 3。</p><p><b>大小</b>：2 最大，接著 A、K、Q 到 3。點數相同時比花色：黑桃、紅心、方塊、梅花。</p><p><b>能出的牌型</b>：單張、對子、順子、葫蘆、鐵支（四張加一張）、同花順。三條和同花不能單獨出。</p><p>要跟上一手相同牌型而且更大。鐵支可以壓任何牌型，同花順又比鐵支大。順子以 2 3 4 5 6 最大、A 2 3 4 5 最小；J Q K A 2 不算順子。</p><p>按「過」之後，這一輪不能再出，等其他人都過了才開始新的一輪。</p><p><b>計分</b>：剩幾張扣幾分，10 張以上 2 倍，17 張 3 倍；手上每留一張 2 再加倍。輸家扣的分全部給贏家。</p>`,
+  bigtwo: `<p>三個人各拿 17 張牌，剩下一張給拿到梅花 3 的人，先出完的人贏。拿到梅花 3 的人先出，第一手必須包含梅花 3。</p><p><b>大小</b>：2 最大，接著 A、K、Q 到 3。點數相同時比花色：黑桃、紅心、方塊、梅花。</p><p><b>能出的牌型</b>：單張、對子、順子、葫蘆、鐵支（四張加一張）、同花順。三條和同花不能單獨出。</p><p>要跟上一手相同牌型而且更大。鐵支可以壓任何牌型，同花順又比鐵支大。順子以 2 3 4 5 6 最大、A 2 3 4 5 最小；J Q K A 2 不算順子。</p><p>按「過」之後，這一輪不能再出，等其他人都過了才開始新的一輪。輪到你但沒有能出的牌時，會自動跳過。</p><p><b>計分</b>：剩幾張扣幾分，10 張以上 2 倍，17 張 3 倍；手上每留一張 2 再加倍。輸家扣的分全部給贏家。</p>`,
   jp: `<p>每人 13 張，摸一張打一張，湊成 4 組面子加 1 對雀頭，而且至少要有一個役才能和牌。起始 25,000 點。</p><p><b>立直</b>：沒有吃碰、只差一張就和牌時可以宣告，付 1,000 點，之後不能換牌。</p><p><b>常見的役</b>：立直、門前清自摸、平和、斷么九（沒有一、九和字牌，吃碰也算）、役牌（白發中、場風、自風的刻子）、七對子、對對和、混一色、清一色。</p><p><b>寶牌</b>：指示牌的下一張是寶牌，每張加一翻；紅色的五也各加一翻。寶牌本身不算役。</p><p><b>振聽</b>：自己打過能和的牌，或放過別人打的和牌，就只能自摸。</p><p>這裡的規則：同時有人和牌時只算順位在前的一家；沒有九種九牌、四風連打等途中流局，也沒有流局滿貫和包牌。有人點數變負就結束。</p>`,
   tw: `<p>每人 16 張，摸一張打一張，湊成 5 組面子加 1 對眼就胡牌，沒有起胡台數。摸到花牌會自動補花。剩 16 張牌還沒人胡就流局，莊家連莊。</p><p><b>算錢</b>：底 100，每台 20，起始 5,000。放槍的一家付，自摸三家都付。莊家胡牌或付錢時多 1 台，每連莊一次再多 2 台。</p><p><b>台數</b>：門清 1、自摸 1、門清自摸 3、獨聽 1、正花 1、花槓 2、圈風刻 1、門風刻 1、中發白刻各 1、槓上開花 1、搶槓 1、海底撈月 1、河底撈魚 1、平胡 2、全求人 2、三暗刻 2、碰碰胡 4、混一色 4、小三元 4、四暗刻 5、清一色 8、大三元 8、小四喜 8、五暗刻 8、八仙過海 8、大四喜 16、字一色 16、天胡和地胡 16。</p><p>各地算法不同，這裡的平胡要全部是順子、沒有字牌和花牌、不是自摸也不是獨聽。同時有人胡時只算順位在前的一家；沒有七搶一和嚦咕嚦咕。</p>`,
 };
@@ -171,10 +171,12 @@ const rank = () => g.score.map((_, i) => i).sort((a, b) => g.score[b] - g.score[
 
 // ── 大老二 ──
 const pc = c => T().cardHTML(((c >> 2) + 1) % 13 * 4 + (c & 3));
+const stuck = () => !!g.last && !B.moves(g).length; // 輪到你但沒有能出的牌：自動跳過
 function loopB() {
   drawB();
-  if (g.phase !== 'play' || g.turn === 0) return;
-  later(() => { const m = B.decide(g); if (m) { B.play(g, m.cards); SND.card(); } else { B.pass(g); SND.check(); } if (g.phase !== 'play' && g.result.winner === 0) SND.win(.2); else if (g.turn === 0 && g.phase === 'play') SND.turn(); loop(); }, 750 + Math.random() * 450);
+  if (g.phase !== 'play') return;
+  if (g.turn === 0) { if (stuck()) later(() => { tip = ''; B.pass(g); SND.check(); loop(); }, 1100); return; }
+  later(() => { const m = B.decide(g); if (m) { B.play(g, m.cards); SND.card(); } else { B.pass(g); SND.check(); } if (g.phase !== 'play' && g.result.winner === 0) SND.win(.2); else if (g.turn === 0 && g.phase === 'play' && !stuck()) SND.turn(); loop(); }, 750 + Math.random() * 450);
 }
 function drawB() {
   flags(); $('gt').className = low(); $('gi').textContent = `第 ${g.round}/${g.rounds} 局`;
@@ -182,10 +184,11 @@ function drawB() {
   $('gm').innerHTML = `<div class="b2">${st(1)}${st(2)}<div class="ce">${g.last ? `<p><b>${name(g.lastBy)}</b>出${B.KIND[g.last.kind]}</p><div>${g.last.cards.map(pc).join('')}</div>` : `<div class="no"></div><p>${name(g.turn)}先出</p>`}</div><div class="mi ${g.phase === 'play' && g.turn === 0 ? 'on' : ''}">你<small>${fmt(g.score[0])} 分</small><span>${g.hands[0].length} 張</span>${g.passed[0] ? '<span class="ps">過</span>' : ''}</div></div>${g.phase === 'play' ? '' : endB()}`;
   const h = g.hands[0];
   $('gh').innerHTML = `<div class="bh" style="--n:${Math.max(8, h.length)}">${h.map(c => pc(c).replace('class="card', `data-c="${c}" role="button" aria-pressed="${sel.includes(c)}" class="${sel.includes(c) ? 'up2 ' : ''}card`)).join('')}</div>`;
-  const my = g.phase === 'play' && g.turn === 0, can = my && B.moves(g).length, m = B.classify(sel);
+  const my = g.phase === 'play' && g.turn === 0, m = B.classify(sel);
   $('gf').innerHTML = g.phase !== 'play' ? `<button class="go grow" data-a="next">${g.phase === 'over' ? '再玩一場' : '下一局'}</button>`
     : !my ? `<p>${g.passed[0] ? '你這輪已經過了，' : ''}輪到${name(g.turn)}</p>`
-    : `<p>${tip || (!g.last ? (g.first ? '你先出，要包含梅花 3' : '你先出，任何牌型都可以') : can ? `要比${B.KIND[g.last.kind]}大` : '沒有能出的牌')}</p><button data-a="pass" ${g.last ? '' : 'disabled'}>過</button><button data-a="hint" ${can ? '' : 'disabled'}>提示</button><button class="go" data-a="play" ${sel.length ? '' : 'disabled'}>${m && m.n > 1 ? `出${B.KIND[m.kind]}` : '出牌'}</button>`;
+    : stuck() ? '<p>沒有能出的牌，自動跳過</p>'
+    : `<p>${tip || (!g.last ? (g.first ? '你先出，要包含梅花 3' : '你先出，任何牌型都可以') : `要比${B.KIND[g.last.kind]}大`)}</p><button data-a="pass" ${g.last ? '' : 'disabled'}>過</button><button class="go" data-a="play" ${sel.length ? '' : 'disabled'}>${m && m.n > 1 ? `出${B.KIND[m.kind]}` : '出牌'}</button>`;
 }
 function endB() {
   const r = g.result, rk = rank();
@@ -282,8 +285,7 @@ const ACT = {
   },
   fast: () => { T().toggle('fast'); flags(); }, sound: () => { T().toggle('sound'); flags(); }, quiet: () => { const s = slot(cur); s.quiet = !s.quiet; flags(); save(); if (g.phase === 'claim') loop(); }, auto: () => { auto = !auto && g.phase !== 'over'; sel = []; tip = ''; pickRiichi = false; loop(); },
   next: () => { if (g.phase === 'over') return lobby(); sel = []; g.game === 'bigtwo' ? B.deal(g) : M.nextHand(g); SND.card(); loop(); },
-  pass: () => { if (g.turn || !g.last) return; sel = []; tip = ''; B.pass(g); SND.check(); loop(); },
-  hint: () => { const m = B.hint(g); if (m) { sel = [...m.cards]; tip = ''; drawB(); } },
+  pass: () => { if (g.phase !== 'play' || g.turn || !g.last) return; sel = []; tip = ''; B.pass(g); SND.check(); loop(); },
   play: () => { const e = B.legal(g, 0, sel); if (e) { tip = e; return drawB(); } B.play(g, sel); sel = []; tip = ''; SND.card(); if (g.phase !== 'play') SND.win(.2); loop(); },
   drop: () => drop(g.riichi[0] ? g.drawn : sel[0]), riichi: () => { pickRiichi = true; const o = M.selfOptions(g, 0); if (!o.riichi.includes(sel[0])) sel = []; drawM(); }, unriichi: () => { pickRiichi = false; sel = []; drawM(); },
   tsumo: () => { if (M.selfOptions(g, 0)?.tsumo) { sel = []; M.tsumo(g); loop(); } }, kan: b => { const k = M.selfOptions(g, 0)?.kans[b.dataset.i]; if (k) { sel = []; M.kan(g, k); loop(); } },
