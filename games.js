@@ -76,7 +76,7 @@ const CSS = `
 .b2 .ce .no{width:calc(var(--w)*2.600);height:calc(var(--w)*1.42);border:2px dashed #ffffff40;border-radius:10px}
 .b2 .mi{grid-area:m;justify-self:center;display:flex;gap:12px;align-items:center;padding:3px 16px;border-radius:99px;background:#0006;border:2px solid #0000;font-size:16px;font-weight:700;line-height:1.5}.b2 .mi.on{border-color:var(--gold)}.b2 .mi small{font:700 16px var(--num);color:#9ed3f7}
 .seen{display:grid;grid-template-columns:auto repeat(13,1fr);gap:3px;margin:0 0 12px;font:700 15px/28px var(--num);text-align:center}.seen span{border-radius:3px;background:var(--ivory);color:#17181c}.seen span.r{color:#b8252f}.seen span.x{background:#0000;color:#6b6e75;text-decoration:line-through}.seen svg{width:17px;height:28px;margin-right:4px;display:block}
-#gh{flex-direction:column;align-items:center}#gh .bh{display:flex;--w:min(96px,17vh,calc((100vw - 20px)/(var(--n)*.6 + .4)));padding-top:14px}#gh .bh+.bh{padding-top:4px;margin-top:-8px}#gh .bh .card{cursor:pointer;transition:transform .12s;box-shadow:-2px 1px 5px #0008,inset 0 0 0 1px #ffffff30}#gh .bh .card+.card{margin-left:calc(var(--w)*-.4)}#gh .bh .card.up2{transform:translateY(-12px);box-shadow:0 0 0 2px var(--gold)}
+#gh{flex-direction:column;align-items:center}#gh .bh{display:flex;--w:min(96px,17vh,calc((100vw - 20px)/(var(--n)*.6 + .4)));padding-top:14px}#gh .bh .card{cursor:pointer;transition:transform .12s;box-shadow:-2px 1px 5px #0008,inset 0 0 0 1px #ffffff30}#gh .bh .card+.card{margin-left:calc(var(--w)*-.4)}#gh .bh .card.up2{transform:translateY(-12px);box-shadow:0 0 0 2px var(--gold)}
 @media(orientation:landscape){.b2{grid-template:"l c r" minmax(0,1fr) "l m r" auto/minmax(170px,1fr) minmax(0,2.200fr) minmax(170px,1fr);padding:8px 10px 4px}.b2 .st{align-self:center}.b2 .ce{--w:clamp(46px,min(9vw,17vh),112px)}}
 @media(orientation:portrait) and (max-height:700px){#gt.e #gh{display:none}}
 @media(min-width:700px) and (min-height:600px){.b2 .st{padding:14px 16px;gap:4px 14px}.b2 .st .av{--av:76px}.b2 .nm{font-size:22px}.b2 .nm small{font-size:20px}.b2 .ct{font-size:18px;gap:10px}.fanb i{width:19px;height:28px}.fanb i+i{margin-left:-14px}.b2 .ce p{font-size:21px}.b2 .mi{font-size:19px;padding:5px 22px}.b2 .mi small{font-size:19px}
@@ -96,12 +96,17 @@ const CSS = `
 .pt small{font-size:clamp(12px,calc(var(--u)*.56),17px);color:#ffd978;white-space:normal}.p0,.p2{flex-direction:column;text-align:center;gap:0;width:calc(var(--u)*2.3);height:calc(var(--u)*3.7);left:calc(var(--u)*-5.75);top:calc(var(--u)*3.45)}.p1,.p3{width:calc(var(--u)*3.7);height:calc(var(--u)*2.3);left:calc(var(--u)*3.45);top:calc(var(--u)*3.45)}.p2{left:calc(var(--u)*3.45);top:calc(var(--u)*-7.15)}.p3{left:calc(var(--u)*-7.15);top:calc(var(--u)*-5.75)}
 .cry{position:absolute;width:0;height:0;display:grid;place-items:center;font-size:clamp(34px,calc(var(--u)*2),64px);font-weight:900;color:#ffe08a;text-shadow:0 0 8px #000,0 2px 0 #7a4c08;pointer-events:none;white-space:nowrap}.cry span{animation:cry 1s ease-out both}@keyframes cry{0%{transform:scale(1.5);opacity:0}25%,75%{transform:none;opacity:1}100%{opacity:0}}
 .in{position:absolute;left:0;right:0;top:6px;display:flex;align-items:center;justify-content:center;gap:4px 14px;font-size:14px;font-weight:700;line-height:1.3;--tw:20px}.in span{display:flex;align-items:center;gap:2px}.in b{color:var(--gold)}
-#gh .mh{display:flex;flex-wrap:wrap;justify-content:center;gap:7px 1px;--tw:min(48px,calc((100vw - 26px)/var(--n)));padding-top:8px}#gh .mh .mt{cursor:pointer;transition:transform .1s}#gh .mh .mt.up2{transform:translateY(-8px);outline:2px solid var(--gold)}#gh .mh .mt.no{filter:brightness(.55)}#gh .mh .dr{margin-left:9px}
+#gh .mh{display:flex;justify-content:center;gap:1px;--tw:min(48px,calc((100vw - 17px)/var(--n) - 1px));padding-top:8px}#gh .mh .mt{cursor:pointer;transition:transform .1s;touch-action:none}#gh .mh .mt.fly{z-index:3;transition:none}#gh .mh .mt.up2.out{outline:3px solid #46d07f}#gh .mh .mt.up2{transform:translateY(-8px);outline:2px solid var(--gold)}#gh .mh .mt.no{filter:brightness(.55)}#gh .mh .dr{margin-left:9px}
+@media(orientation:portrait) and (max-width:699px){
+#gh{padding:4px 4px 10px}#gh .mh{padding-top:14px}#gh .mh .dr{margin-left:6px}#gh .mh .mt::before{content:"";position:absolute;inset:-14px 0 -10px}
+#gh .lo .mt.up2{z-index:2;transform:translateY(calc(var(--tw)*-1.3)) scale(1.7);transform-origin:50% 100%;outline-width:1px}#gh .lo .mt.up2:first-child{transform-origin:0 100%}#gh .lo .mt.up2:last-child{transform-origin:100% 100%}#gh .lo .mt.up2::before{inset:0 20% -85%}
+#gh .bh{--w:min(17vw,12vh);--s:min(calc(var(--w)*.6),calc((100vw - 10px - var(--w))/(var(--n) - 1)))}#gh .bh .card+.card{margin-left:calc(var(--s) - var(--w))}#gh .bh .card i{left:0;width:var(--s);font-size:min(calc(var(--w)*.42),calc(var(--s)*.96))}#gh .bh .card svg:not(.big){--g:min(calc(var(--s)*.72),calc(var(--w)*.3));left:calc((var(--s) - var(--g))/2);width:var(--g);top:32%}#gh .bh .card:not(:last-child) :is(em,.big){display:none}#gh .bh .card.up2{transform:translateY(-14px)}
+}
 @media(orientation:landscape){
-#gt.m{grid-template-rows:minmax(0,1fr) auto;position:relative}#gt.m header{position:absolute;z-index:6;left:var(--sl);right:var(--sr);top:env(safe-area-inset-top);background:none;border:0;box-shadow:none;pointer-events:none}#gt.m header button{pointer-events:auto}
+#gt.m{grid-template-rows:minmax(0,1fr) auto;position:relative}#gt.m header{position:absolute;z-index:6;left:var(--sl);right:var(--sr);top:env(safe-area-inset-top);background:none;border:0;box-shadow:none;pointer-events:none}#gt.m header button{pointer-events:auto}#gt.m header .bk{order:-2}#gt.m header [data-a=auto]{order:-1}
 #gt.m .in{right:auto;left:14px;top:48px;flex-direction:column;align-items:flex-start;--tw:clamp(22px,5.5vh,34px)}#gt.m #gh{padding-bottom:max(6px,env(safe-area-inset-bottom))}
-#gt.m #gf{position:absolute;z-index:6;right:calc(var(--sr) + 10px);bottom:calc(var(--hh) + 8px);width:var(--fw);min-height:0;padding:0;background:none;flex-wrap:wrap;justify-content:flex-end}#gt.m #gf p{flex:1 1 100%;text-align:right;color:#dbe7dc;text-shadow:0 1px 3px #000}#gt.m.e #gh{display:none}#gt.m.e #gf{position:static;width:auto;background:#17181a;justify-content:center;padding:4px 8px max(6px,env(safe-area-inset-bottom))}
-#gt.m .p0,#gt.m .p1,#gt.m .p3{flex-direction:row;text-align:left;gap:6px;width:max-content;height:auto;--av:clamp(34px,calc(var(--u)*1.9),72px);justify-content:flex-start}#gt.m .pt small{white-space:nowrap}#gt.m .p1{left:calc(var(--u)*8.9);top:calc(var(--u)*-1.5)}#gt.m .p0,#gt.m .p3{left:auto;right:calc(var(--u)*8.9);flex-direction:row-reverse;text-align:right}#gt.m .p3{top:calc(var(--u)*-1.5)}#gt.m .p0{top:calc(var(--u)*4)}#gt.m .res>div{width:min(520px,100%)}#gh .mh{flex-wrap:nowrap;align-items:flex-end;--tw:min(64px,calc((100vw - 60px)/18.500),calc(12.500vh/1.34*1.1))}#gh .my{display:flex;gap:8px;margin-left:14px;--tw:min(48px,calc((100vw - 60px)/23),calc(9.500vh/1.34*1.1))}#gh .my span{display:flex}
+#gt.m #gf{position:absolute;z-index:6;right:calc(var(--sr) + 10px);bottom:calc(var(--hh) + 8px);width:var(--fw);min-height:0;padding:0;background:none;flex-wrap:wrap;justify-content:flex-end}#gt.m #gf p{flex:1 1 100%;text-align:right;color:#dbe7dc;text-shadow:0 1px 3px #000}#gt.m.e #gh{display:none}#gt.m.e #gf p{flex:0 1 auto;margin-right:8px}#gt.m.e #gf{position:static;width:auto;background:#17181a;justify-content:center;padding:4px 8px max(6px,env(safe-area-inset-bottom))}
+#gt.m .p0,#gt.m .p1,#gt.m .p3{flex-direction:row;text-align:left;gap:6px;width:max-content;height:auto;--av:clamp(34px,calc(var(--u)*1.9),72px);justify-content:flex-start}#gt.m .pt small{white-space:nowrap}#gt.m .p1{left:calc(var(--u)*8.9);top:calc(var(--u)*-1.5)}#gt.m .p0,#gt.m .p3{left:auto;right:calc(var(--u)*8.9);flex-direction:row-reverse;text-align:right}#gt.m .p3{top:calc(var(--u)*-1.5)}#gt.m .p0{top:calc(var(--u)*4)}#gt.m .res>div{width:min(520px,100%)}#gh .mh{align-items:flex-end;--tw:min(64px,calc((100vw - 60px)/18.500),calc(12.500vh/1.34*1.1))}#gh .my{display:flex;gap:8px;margin-left:14px;--tw:min(48px,calc((100vw - 60px)/23),calc(9.500vh/1.34*1.1))}#gh .my span{display:flex}
 }
 @media(orientation:landscape) and (max-height:500px){
 .b2{grid-template:"l c r" minmax(0,1fr) "m c r" auto/minmax(168px,1fr) minmax(0,2.200fr) minmax(168px,1fr);padding:4px 10px;gap:4px 8px}.b2 .ce{--w:clamp(44px,16.500vh,62px);gap:4px}.b2 .ce p{font-size:16px;line-height:1.35}.b2 .mi{padding:1px 14px;gap:9px}.b2 .st .av{--av:44px}
@@ -149,15 +154,16 @@ function begin() {
   s.g = g; save(); table();
 }
 const name = p => p ? T().who(g.who[p - 1]).name : '你', av = p => `<div class="av">${T().face(p ? g.who[p - 1] : -1, 'g' + p)}</div>`;
+let auto = false; // 麻將代打：由電腦替你決定，每次進牌桌都從關閉開始
 function table() {
-  sel = []; tip = ''; pickRiichi = false; last = '';
-  $('gx').innerHTML = `<div id="gt"><header><button class="bk" data-a="lobby">‹ 大廳</button><span id="gi"></span>${cur === 'bigtwo' ? '<button data-a="seen">出過的牌</button>' : '<button data-a="quiet">不吃碰</button>'}<button data-a="fast">快速</button><button data-a="sound">音效</button><button data-a="rule">規則</button></header><main id="gm"></main><div id="gh"></div><footer id="gf"></footer></div>`;
+  auto = false; sel = []; tip = ''; pickRiichi = false; last = '';
+  $('gx').innerHTML = `<div id="gt"><header><button class="bk" data-a="lobby">‹ 大廳</button><span id="gi"></span>${cur === 'bigtwo' ? '<button data-a="seen">出過的牌</button>' : '<button data-a="auto">代打</button><button data-a="quiet">不吃碰</button>'}<button data-a="fast">快速</button><button data-a="sound">音效</button><button data-a="rule">規則</button></header><main id="gm"></main><div id="gh"></div><footer id="gf"></footer></div>`;
   loop();
 }
 function over() { if (g.phase === 'over' && !g.counted) { g.counted = true; const s = slot(cur).stat; s.n++; if (g.score[0] === Math.max(...g.score)) s.w++; } }
 const loop = () => { clearTimeout(timer); if (!cur || !$('gt')) return; over(); (cur === 'bigtwo' ? loopB : loopM)(); save(); };
 const later = (f, ms) => { clearTimeout(timer); const at = g; timer = setTimeout(() => { if (g === at && $('gt') && !$('gx').hidden) f(); }, ms * fast()); };
-const flags = () => { const o = T().opt(); for (const [k, v] of [['fast', o.fast], ['sound', o.sound], ['quiet', slot(cur).quiet]]) document.querySelector(`#gt [data-a=${k}]`)?.setAttribute('aria-pressed', !!v); };
+const flags = () => { const o = T().opt(); for (const [k, v] of [['fast', o.fast], ['sound', o.sound], ['quiet', slot(cur).quiet], ['auto', auto]]) document.querySelector(`#gt [data-a=${k}]`)?.setAttribute('aria-pressed', !!v); };
 const rank = () => g.score.map((_, i) => i).sort((a, b) => g.score[b] - g.score[a]);
 
 // ── 大老二 ──
@@ -171,8 +177,8 @@ function drawB() {
   flags(); $('gi').textContent = `第 ${g.round}/${g.rounds} 局`;
   const st = p => { const n = g.hands[p].length; return `<div class="st ${g.phase === 'play' && g.turn === p ? 'on' : ''}">${av(p)}<div class="nm">${name(p)}<small>${fmt(g.score[p])} 分</small></div><div class="ct ${n <= 3 ? 'few' : ''}"><span class="fanb">${'<i></i>'.repeat(n)}</span>${n} 張${g.passed[p] ? '<span class="ps">過</span>' : ''}</div></div>`; };
   $('gm').innerHTML = `<div class="b2">${st(1)}${st(2)}<div class="ce">${g.last ? `<p><b>${name(g.lastBy)}</b>出${B.KIND[g.last.kind]}</p><div>${g.last.cards.map(pc).join('')}</div>` : `<div class="no"></div><p>${name(g.turn)}先出</p>`}</div><div class="mi ${g.phase === 'play' && g.turn === 0 ? 'on' : ''}">你<small>${fmt(g.score[0])} 分</small><span>${g.hands[0].length} 張</span>${g.passed[0] ? '<span class="ps">過</span>' : ''}</div></div>${g.phase === 'play' ? '' : endB()}`;
-  const h = g.hands[0], two = innerHeight > innerWidth && innerWidth < 700 && h.length > 9, n = two ? Math.ceil(h.length / 2) : h.length;
-  $('gh').innerHTML = [h.slice(0, n), h.slice(n)].filter(x => x.length).map(l => `<div class="bh" style="--n:${Math.max(8, n)}">${l.map(c => pc(c).replace('class="card', `data-c="${c}" role="button" aria-pressed="${sel.includes(c)}" class="${sel.includes(c) ? 'up2 ' : ''}card`)).join('')}</div>`).join('');
+  const h = g.hands[0];
+  $('gh').innerHTML = `<div class="bh" style="--n:${Math.max(8, h.length)}">${h.map(c => pc(c).replace('class="card', `data-c="${c}" role="button" aria-pressed="${sel.includes(c)}" class="${sel.includes(c) ? 'up2 ' : ''}card`)).join('')}</div>`;
   const my = g.phase === 'play' && g.turn === 0, can = my && B.moves(g).length, m = B.classify(sel);
   $('gf').innerHTML = g.phase !== 'play' ? `<button class="go grow" data-a="next">${g.phase === 'over' ? '再玩一場' : '下一局'}</button>`
     : !my ? `<p>${g.passed[0] ? '你這輪已經過了，' : ''}輪到${name(g.turn)}</p>`
@@ -191,14 +197,16 @@ function loopM() {
   if (g.phase === 'claim') {
     for (const p of [1, 2, 3]) if (g.claims?.[p] && !g.say[p]) M.answer(g, p, M.decideClaim(g, p));
     if (g.phase === 'claim' && g.claims[0] && !g.claims[0].ron && slot(cur).quiet) M.answer(g, 0, { a: 'pass' });
+    if (auto && g.phase === 'claim' && g.claims[0] && !g.say[0]) M.answer(g, 0, M.decideClaim(g, 0));
     if (g.phase !== 'claim' && (CRY[g.ev?.a] && g.ev.a !== 'riichi' || g.result)) return later(loop, fresh ? 420 : 60), drawM(fresh, true);
     if (g.phase === 'claim') {
     shownAt = performance.now(); SND.turn(); return drawM(fresh); } // 沒人要就直接輪下一家，停頓長短不會透露誰能吃碰
   }
   drawM(fresh);
+  if (auto && g.phase === 'done') return later(() => ACT.next(), 6000);
   if (g.phase !== 'discard') return;
   const slow = CRY[g.ev?.a] && fresh ? 700 : 0;
-  if (g.turn) return later(() => { M.act(g, M.decideSelf(g)); loop(); }, 620 + slow + Math.random() * 260);
+  if (g.turn || auto) return later(() => { M.act(g, M.decideSelf(g)); loop(); }, 620 + slow + Math.random() * 260);
   const o = M.selfOptions(g, 0);
   if (g.riichi[0] && !o.tsumo && !o.kans.length) later(() => { M.discard(g, g.drawn); loop(); }, 750);
 }
@@ -216,6 +224,7 @@ function size() { // 依剩下的空間決定牌的大小
   mj.style.setProperty('--u', u + 'px'); mj.style.setProperty('--cy', (f ? 8.7 * u + 3 : 34 + (h - 34) / 2) + 'px');
 }
 function drawM(fresh, wait) {
+  if (g.phase === 'over') auto = false;
   flags(); const end = g.phase === 'done' || g.phase === 'over', o = !end && !wait && g.phase === 'discard' && g.turn === 0 ? M.selfOptions(g, 0) : null;
   const dora = g.dora.map(d => M.nextDora(M.T(d)));
   $('gt').className = (flat() ? 'm' : '') + (end ? ' e' : '');
@@ -223,20 +232,21 @@ function drawM(fresh, wait) {
   $('gm').innerHTML = `<div class="mj"><div class="in">${jp() ? `<span>寶牌指示 ${g.dora.map(d => tile(d)).join('')}</span>${g.sticks ? `<span>立直棒 <b>${g.sticks}</b></span>` : ''}` : `<span>底 <b>${M.STAKE.base}</b></span><span>每台 <b>${M.STAKE.tai}</b></span>`}</div>
 <div class="bd"><div class="cp"><div class="cm"><b>${roundName(g)}</b>${extra}<div>剩 ${left} 張</div></div></div>${[0, 1, 2, 3].map(p => seatHTML(p, end) + plate(p)).join('')}${c ? `<div class="cry" style="left:calc(var(--u)*${at[0]});top:calc(var(--u)*${at[1]})"><span>${CRY[c.a]}</span></div>` : ''}</div></div>${end ? endM() : ''}`;
   let h = [...g.hands[0]]; const dr = g.turn === 0 && g.drawn !== null && !end ? g.drawn : null; if (dr !== null) h = h.filter(x => x !== dr); h.sort((a, b) => a - b); if (dr !== null) h.push(dr);
-  const okay = o ? (pickRiichi ? o.riichi : o.discard) : null, n = h.length;
-  $('gh').innerHTML = `<div class="mh" style="--n:${n <= 8 ? 8.4 : Math.max(7, Math.ceil(n / 2))}">${h.map(id => tile(id, `${id === dr ? 'dr ' : ''}${sel[0] === id ? 'up2 ' : ''}${okay && !okay.includes(id) ? 'no ' : ''}${dora.includes(id >> 2) ? 'dora' : ''}`, `data-t="${id}" role="button"`)).join('')}${flat() && g.melds[0].length ? `<div class="my">${melds(0)}</div>` : ''}</div>`;
+  const okay = o ? (pickRiichi ? o.riichi : o.discard) : null, n = h.length + (h.length % 3 === 1); // 摸牌前後大小不變
+  $('gh').innerHTML = `<div class="mh${n > 9 ? ' lo' : ''}" style="--n:${Math.max(8, n)}">${h.map(id => tile(id, `${id === dr ? 'dr ' : ''}${sel[0] === id ? 'up2 ' : ''}${okay && !okay.includes(id) ? 'no ' : ''}${dora.includes(id >> 2) ? 'dora' : ''}`, `data-t="${id}" role="button"`)).join('')}${flat() && g.melds[0].length ? `<div class="my">${melds(0)}</div>` : ''}</div>`;
   $('gf').innerHTML = foot(o, end, wait); size();
 }
 const names = ws => ws.map(M.tname).join('、');
 function foot(o, end, wait) {
-  if (end) return `<button class="go grow" data-a="next">${g.phase === 'over' ? '再玩一場' : '下一局'}</button>`;
+  if (end) return `${auto ? '<p>自動下一局</p><button data-a="auto">換我打</button>' : ''}<button class="go grow" data-a="next">${g.phase === 'over' ? '再玩一場' : '下一局'}</button>`;
+  if (auto) return '<p>電腦代打中</p><button class="go" data-a="auto">換我打</button>';
   if (g.phase === 'claim' && g.claims?.[0] && !g.say[0] && !wait) {
     const c = g.claims[0], ts = l => l.map(id => tile(id)).join('');
     return `${c.ron ? `<button class="go" data-a="ron">${jp() ? '榮和' : '胡'}</button>` : ''}${c.pon ? '<button class="ok" data-a="pon">碰</button>' : ''}${c.kan ? '<button class="ok" data-a="ckan">槓</button>' : ''}${c.chi.map((u, i) => `<button class="ok" data-a="chi" data-i="${i}">吃 ${ts(u)}</button>`).join('')}<button data-a="skip">過</button>`;
   }
   if (!o) { const w = g.waits[0]; return `<p>${w.length && g.turn !== 0 ? `聽 <b>${names(w)}</b>${M.furiten(g, 0) ? '（振聽，只能自摸）' : ''}` : g.phase === 'discard' && g.turn ? `輪到${name(g.turn)}` : ''}</p>`; }
   if (pickRiichi) return `<p>${tip || '選一張打出並立直'}</p>${sel.length ? '<button class="go" data-a="drop">立直</button>' : ''}<button data-a="unriichi">取消</button>`;
-  let msg = '點牌選取，再點一次打出';
+  let msg = '點兩下或往上滑打出';
   if (sel.length) { const c = M.count(g.hands[0]); c[sel[0] >> 2]--; const w = M.waits(g, 0, c); msg = w.length ? `打出後聽 <b>${names(w)}</b>` : `打出 ${M.tname(sel[0] >> 2)}`; }
   if (g.riichi[0]) msg = o.tsumo ? '' : '立直中';
   return `${o.tsumo ? '<button class="go" data-a="tsumo">自摸</button>' : ''}${o.riichi.length ? '<button class="go" data-a="riichi">立直</button>' : ''}${o.kans.map((k, i) => `<button class="ok" data-a="kan" data-i="${i}">槓 ${M.tname(k.t)}</button>`).join('')}${msg ? `<p>${msg}</p>` : ''}${g.riichi[0] ? '<button data-a="drop">打出</button>' : sel.length ? '<button class="go" data-a="drop">打出</button>' : ''}`;
@@ -263,7 +273,7 @@ const ACT = {
     $('gd').querySelector('h2').textContent = '出過的牌'; const out = new Set(g.seen), N = ['3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A', '2'];
     $('gr').innerHTML = `<p>劃掉的是已經出過的牌，亮的還在三個人手上（包含你的）。</p><div class="seen">${[3, 2, 1, 0].map(q => `<svg viewBox="0 0 24 24" style="color:${q === 1 || q === 2 ? '#ff8d95' : '#f1f2f4'}"><use href="#s${q}"/></svg>${N.map((n, i) => `<span class="${out.has(i * 4 + q) ? 'x' : q === 1 || q === 2 ? 'r' : ''}">${n}</span>`).join('')}`).join('')}</div>`; $('gd').showModal(); $('gd').scrollTop = 0;
   },
-  fast: () => { T().toggle('fast'); flags(); }, sound: () => { T().toggle('sound'); flags(); }, quiet: () => { const s = slot(cur); s.quiet = !s.quiet; flags(); save(); if (g.phase === 'claim') loop(); },
+  fast: () => { T().toggle('fast'); flags(); }, sound: () => { T().toggle('sound'); flags(); }, quiet: () => { const s = slot(cur); s.quiet = !s.quiet; flags(); save(); if (g.phase === 'claim') loop(); }, auto: () => { auto = !auto && g.phase !== 'over'; sel = []; tip = ''; pickRiichi = false; loop(); },
   next: () => { if (g.phase === 'over') return lobby(); sel = []; g.game === 'bigtwo' ? B.deal(g) : M.nextHand(g); SND.card(); loop(); },
   pass: () => { if (g.turn || !g.last) return; sel = []; tip = ''; B.pass(g); SND.check(); loop(); },
   hint: () => { const m = B.hint(g); if (m) { sel = [...m.cards]; tip = ''; drawB(); } },
@@ -279,12 +289,30 @@ function init() {
   $('hub').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (b) open(b.dataset.g); });
   $('gd').querySelector('button').onclick = () => $('gd').close();
   $('gx').addEventListener('click', e => {
+    if (performance.now() - swiped < 350 && e.target.closest('#gh')) return;
     const b = e.target.closest('[data-a]'); if (b) return b.disabled || ACT[b.dataset.a](b);
     const c = e.target.closest('[data-c]'), t = e.target.closest('[data-t]');
     if (c) { const v = +c.dataset.c; sel = sel.includes(v) ? sel.filter(x => x !== v) : [...sel, v]; tip = ''; drawB(); }
-    else if (t && g.phase === 'discard' && g.turn === 0 && !g.riichi[0]) { const id = +t.dataset.t, o = M.selfOptions(g, 0); if (!(pickRiichi ? o.riichi : o.discard).includes(id)) return; if (sel[0] === id) return drop(id); sel = [id]; drawM(); }
+    else if (t && !auto && g.phase === 'discard' && g.turn === 0 && !g.riichi[0]) { const id = +t.dataset.t, o = M.selfOptions(g, 0); if (!(pickRiichi ? o.riichi : o.discard).includes(id)) return; if (sel[0] === id) return drop(id); sel = [id]; drawM(); }
   });
 }
+// 麻將：按住一張牌往上滑，放開就打出；滑回來或往旁邊放開就不打
+let drag = null, swiped = -1e9;
+const canDrop = id => { if (cur === 'bigtwo' || auto || !g || g.phase !== 'discard' || g.turn !== 0) return false; if (g.riichi[0]) return id === g.drawn; const o = M.selfOptions(g, 0); return (pickRiichi ? o.riichi : o.discard).includes(id); };
+const far = (dx, dy) => dy >= 36 && dy > Math.abs(dx);
+function endDrag() { const d = drag; drag = null; if (d?.on) { d.el.classList.remove('fly', 'out'); d.el.style.translate = ''; swiped = performance.now(); } return d; }
+addEventListener('pointerdown', e => {
+  if (drag) return void endDrag(); // 第二根手指碰到就取消
+  const el = e.button ? null : e.target.closest?.('#gh .mh>[data-t]'); if (el && canDrop(+el.dataset.t)) drag = { el, id: +el.dataset.t, p: e.pointerId, x: e.clientX, y: e.clientY, on: false };
+});
+addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.p) return;
+  const { el, id } = drag, dx = e.clientX - drag.x, dy = drag.y - e.clientY; if (!el.isConnected) return void (drag = null);
+  if (!drag.on) { if (dy < 8 || dy < Math.abs(dx)) return; drag.on = true; sel = [id]; el.parentNode.querySelectorAll('.up2').forEach(x => x.classList.remove('up2')); el.classList.add('up2', 'fly'); $('gf').innerHTML = foot(M.selfOptions(g, 0), false, false); }
+  el.style.translate = `${dx}px ${-Math.max(0, dy)}px`; el.classList.toggle('out', far(dx, dy));
+});
+addEventListener('pointerup', e => { if (!drag || e.pointerId !== drag.p) return; const d = endDrag(); if (d.on && d.el.isConnected && far(e.clientX - d.x, d.y - e.clientY) && canDrop(d.id)) drop(d.id); });
+addEventListener('pointercancel', e => { if (drag?.p === e.pointerId) endDrag(); });
 addEventListener('resize', () => { if (cur && $('gt') && !$('gx').hidden) cur === 'bigtwo' ? drawB() : drawM(false, g.phase === 'claim' && !g.claims?.[0]); });
 window.Games = { init, hub, open, state: () => ({ db, cur, hub: !$('hub').hidden, table: !!$('gt') }), restore: d => { if (d?.db) db = d.db; if (d?.cur) open(d.cur, d.table); else hub(); } };
 })();
