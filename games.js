@@ -80,7 +80,7 @@ const CSS = `
 .b2 .ce .no{width:calc(var(--w)*2.600);height:calc(var(--w)*1.42);border:2px dashed #ffffff40;border-radius:10px}
 .b2 .mi{grid-area:m;justify-self:center;display:flex;gap:12px;align-items:center;padding:3px 16px;border-radius:99px;background:#0006;border:2px solid #0000;font-size:16px;font-weight:700;line-height:1.5}.b2 .mi.on{border-color:var(--gold)}.b2 .mi small{font:700 16px var(--num);color:#9ed3f7}
 .seen{display:grid;grid-template-columns:auto repeat(13,1fr);gap:3px;margin:0 0 12px;font:700 15px/28px var(--num);text-align:center}.seen span{border-radius:3px;background:var(--ivory);color:#17181c}.seen span.r{color:#b8252f}.seen span.x{background:#0000;color:#6b6e75;text-decoration:line-through}.seen svg{width:17px;height:28px;margin-right:4px;display:block}
-#gh{flex-direction:column;align-items:center}#gh .bh{display:flex;--w:min(96px,17vh,calc((100vw - 20px)/(var(--n)*.6 + .4)));padding-top:14px}#gh .bh .card{cursor:pointer;transition:transform .12s;box-shadow:-2px 1px 5px #0008,inset 0 0 0 1px #ffffff30}#gh .bh .card+.card{margin-left:calc(var(--w)*-.4)}#gh .bh .card.up2{transform:translateY(-12px);box-shadow:0 0 0 2px var(--gold)}
+#gh{flex-direction:column;align-items:center}#gh .bh{display:flex;--w:min(96px,17vh,calc((100vw - 20px)/(var(--n)*.6 + .4)));padding-top:14px}#gh .bh .card{cursor:pointer;touch-action:none;transition:transform .12s;box-shadow:-2px 1px 5px #0008,inset 0 0 0 1px #ffffff30}#gh .bh .card+.card{margin-left:calc(var(--w)*-.4)}#gh .bh .card.up2{transform:translateY(-12px);box-shadow:0 0 0 2px var(--gold)}#gh .bh .card.up2.fly{transition:none}#gh .bh .card.up2.out{box-shadow:0 0 0 3px #46d07f}
 @media(orientation:landscape){.b2{grid-template:"l c r" minmax(0,1fr) "l m r" auto/minmax(170px,1fr) minmax(0,2.200fr) minmax(170px,1fr);padding:8px 10px 4px}.b2 .st{align-self:center}.b2 .ce{--w:clamp(46px,min(9vw,17vh),112px)}}
 @media(orientation:portrait) and (max-height:700px){#gt.e #gh{display:none}}
 @media(min-width:700px) and (min-height:600px){.b2 .st{padding:14px 16px;gap:4px 14px}.b2 .st .av{--av:76px}.b2 .nm{font-size:22px}.b2 .nm small{font-size:20px}.b2 .ct{font-size:18px;gap:10px}.fanb i{width:19px;height:28px}.fanb i+i{margin-left:-14px}.b2 .ce p{font-size:21px}.b2 .mi{font-size:19px;padding:5px 22px}.b2 .mi small{font-size:19px}
@@ -119,7 +119,7 @@ const CSS = `
 @media(prefers-reduced-motion:reduce){.cry span{animation-duration:.01s;opacity:1}}`;
 
 const RULES = {
-  bigtwo: `<p>三個人各拿 17 張牌，剩下一張給拿到梅花 3 的人，先出完的人贏。拿到梅花 3 的人先出，第一手必須包含梅花 3。</p><p><b>大小</b>：2 最大，接著 A、K、Q 到 3。點數相同時比花色：黑桃、紅心、方塊、梅花。</p><p><b>能出的牌型</b>：單張、對子、順子、葫蘆、鐵支（四張加一張）、同花順。三條和同花不能單獨出。</p><p>要跟上一手相同牌型而且更大。鐵支可以壓任何牌型，同花順又比鐵支大。順子以 2 3 4 5 6 最大、A 2 3 4 5 最小；J Q K A 2 不算順子。</p><p>按「過」之後，這一輪不能再出，等其他人都過了才開始新的一輪。輪到你但沒有能出的牌時，會自動跳過。</p><p><b>計分</b>：剩幾張扣幾分，10 張以上 2 倍，17 張 3 倍；手上每留一張 2 再加倍。輸家扣的分全部給贏家。</p>`,
+  bigtwo: `<p>三個人各拿 17 張牌，剩下一張給拿到梅花 3 的人，先出完的人贏。拿到梅花 3 的人先出，第一手必須包含梅花 3。</p><p><b>大小</b>：2 最大，接著 A、K、Q 到 3。點數相同時比花色：黑桃、紅心、方塊、梅花。</p><p><b>能出的牌型</b>：單張、對子、順子、葫蘆、鐵支（四張加一張）、同花順。三條和同花不能單獨出。</p><p>要跟上一手相同牌型而且更大。鐵支可以壓任何牌型，同花順又比鐵支大。順子以 2 3 4 5 6 最大、A 2 3 4 5 最小；J Q K A 2 不算順子。</p><p>按「過」之後，這一輪不能再出，等其他人都過了才開始新的一輪。輪到你但沒有能出的牌時，會自動跳過。</p><p><b>出牌</b>：點選要出的牌，再按「出牌」，或按住其中一張往上滑。只出單張時，直接把那張往上滑就可以。</p><p><b>計分</b>：剩幾張扣幾分，10 張以上 2 倍，17 張 3 倍；手上每留一張 2 再加倍。輸家扣的分全部給贏家。</p>`,
   jp: `<p>每人 13 張，摸一張打一張，湊成 4 組面子加 1 對雀頭，而且至少要有一個役才能和牌。起始 25,000 點。</p><p><b>立直</b>：沒有吃碰、只差一張就和牌時可以宣告，付 1,000 點，之後不能換牌。</p><p><b>常見的役</b>：立直、門前清自摸、平和、斷么九（沒有一、九和字牌，吃碰也算）、役牌（白發中、場風、自風的刻子）、七對子、對對和、混一色、清一色。</p><p><b>寶牌</b>：指示牌的下一張是寶牌，每張加一翻；紅色的五也各加一翻。寶牌本身不算役。</p><p><b>振聽</b>：自己打過能和的牌，或放過別人打的和牌，就只能自摸。</p><p>這裡的規則：同時有人和牌時只算順位在前的一家；沒有九種九牌、四風連打等途中流局，也沒有流局滿貫和包牌。有人點數變負就結束。</p>`,
   tw: `<p>每人 16 張，摸一張打一張，湊成 5 組面子加 1 對眼就胡牌，沒有起胡台數。摸到花牌會自動補花。剩 16 張牌還沒人胡就流局，莊家連莊。</p><p><b>算錢</b>：底 100，每台 20，起始 5,000。放槍的一家付，自摸三家都付。莊家胡牌或付錢時多 1 台，每連莊一次再多 2 台。</p><p><b>台數</b>：門清 1、自摸 1、門清自摸 3、獨聽 1、正花 1、花槓 2、圈風刻 1、門風刻 1、中發白刻各 1、槓上開花 1、搶槓 1、海底撈月 1、河底撈魚 1、平胡 2、全求人 2、三暗刻 2、碰碰胡 4、混一色 4、小三元 4、四暗刻 5、清一色 8、大三元 8、小四喜 8、五暗刻 8、八仙過海 8、大四喜 16、字一色 16、天胡和地胡 16。</p><p>各地算法不同，這裡的平胡要全部是順子、沒有字牌和花牌、不是自摸也不是獨聽。同時有人胡時只算順位在前的一家；沒有七搶一和嚦咕嚦咕。</p>`,
 };
@@ -184,11 +184,14 @@ function drawB() {
   $('gm').innerHTML = `<div class="b2">${st(1)}${st(2)}<div class="ce">${g.last ? `<p><b>${name(g.lastBy)}</b>出${B.KIND[g.last.kind]}</p><div>${g.last.cards.map(pc).join('')}</div>` : `<div class="no"></div><p>${name(g.turn)}先出</p>`}</div><div class="mi ${g.phase === 'play' && g.turn === 0 ? 'on' : ''}">你<small>${fmt(g.score[0])} 分</small><span>${g.hands[0].length} 張</span>${g.passed[0] ? '<span class="ps">過</span>' : ''}</div></div>${g.phase === 'play' ? '' : endB()}`;
   const h = g.hands[0];
   $('gh').innerHTML = `<div class="bh" style="--n:${Math.max(8, h.length)}">${h.map(c => pc(c).replace('class="card', `data-c="${c}" role="button" aria-pressed="${sel.includes(c)}" class="${sel.includes(c) ? 'up2 ' : ''}card`)).join('')}</div>`;
+  $('gf').innerHTML = footB();
+}
+function footB() {
   const my = g.phase === 'play' && g.turn === 0, m = B.classify(sel);
-  $('gf').innerHTML = g.phase !== 'play' ? `<button class="go grow" data-a="next">${g.phase === 'over' ? '再玩一場' : '下一局'}</button>`
+  return g.phase !== 'play' ? `<button class="go grow" data-a="next">${g.phase === 'over' ? '再玩一場' : '下一局'}</button>`
     : !my ? `<p>${g.passed[0] ? '你這輪已經過了，' : ''}輪到${name(g.turn)}</p>`
     : stuck() ? '<p>沒有能出的牌，自動跳過</p>'
-    : `<p>${tip || (!g.last ? (g.first ? '你先出，要包含梅花 3' : '你先出，任何牌型都可以') : `要比${B.KIND[g.last.kind]}大`)}</p><button data-a="pass" ${g.last ? '' : 'disabled'}>過</button><button class="go" data-a="play" ${sel.length ? '' : 'disabled'}>${m && m.n > 1 ? `出${B.KIND[m.kind]}` : '出牌'}</button>`;
+    : `<p>${tip || (sel.length && !B.legal(g, 0, sel) ? '往上滑也能打出' : !g.last ? (g.first ? '你先出，要包含梅花 3' : '你先出，任何牌型都可以') : `要比${B.KIND[g.last.kind]}大`)}</p><button data-a="pass" ${g.last ? '' : 'disabled'}>過</button><button class="go" data-a="play" ${sel.length ? '' : 'disabled'}>${m && m.n > 1 ? `出${B.KIND[m.kind]}` : '出牌'}</button>`;
 }
 function endB() {
   const r = g.result, rk = rank();
@@ -305,23 +308,28 @@ function init() {
     else if (t && !auto && g.phase === 'discard' && g.turn === 0 && !g.riichi[0]) { const id = +t.dataset.t, o = M.selfOptions(g, 0); if (!(pickRiichi ? o.riichi : o.discard).includes(id)) return; if (sel[0] === id) return drop(id); sel = [id]; drawM(); }
   });
 }
-// 麻將：按住一張牌往上滑，放開就打出；滑回來或往旁邊放開就不打
+// 按住一張牌往上滑，放開就打出；滑回來或往旁邊放開就不打。大老二會連同已選的牌一起出
 let drag = null, swiped = -1e9;
-const canDrop = id => { if (cur === 'bigtwo' || auto || !g || g.phase !== 'discard' || g.turn !== 0) return false; if (g.riichi[0]) return id === g.drawn; const o = M.selfOptions(g, 0); return (pickRiichi ? o.riichi : o.discard).includes(id); };
+const canDrop = id => { if (cur === 'bigtwo') return !!g && g.phase === 'play' && g.turn === 0 && !stuck(); if (auto || !g || g.phase !== 'discard' || g.turn !== 0) return false; if (g.riichi[0]) return id === g.drawn; const o = M.selfOptions(g, 0); return (pickRiichi ? o.riichi : o.discard).includes(id); };
 const far = (dx, dy) => dy >= 36 && dy > Math.abs(dx);
 const move = e => turned() ? [drag.y - e.clientY, drag.x - e.clientX] : [e.clientX - drag.x, drag.y - e.clientY]; // 牌桌上的 [往右, 往上]
-function endDrag() { const d = drag; drag = null; if (d?.on) { d.el.classList.remove('fly', 'out'); d.el.style.translate = ''; swiped = performance.now(); } return d; }
+function endDrag() { const d = drag; drag = null; if (d?.on) { for (const x of d.all) { x.classList.remove('fly', 'out'); x.style.translate = ''; } swiped = performance.now(); if (cur === 'bigtwo' && d.el.isConnected) drawB(); } return d; }
 addEventListener('pointerdown', e => {
   if (drag) return void endDrag(); // 第二根手指碰到就取消
-  const el = e.button ? null : e.target.closest?.('#gh .mh>[data-t]'); if (el && canDrop(+el.dataset.t)) drag = { el, id: +el.dataset.t, p: e.pointerId, x: e.clientX, y: e.clientY, on: false };
+  swiped = -1e9; // 只擋同一次觸碰帶來的點擊，接著馬上點牌要有反應
+  const el = e.button ? null : e.target.closest?.('#gh .mh>[data-t],#gh .bh>[data-c]'), id = el && +(el.dataset.t ?? el.dataset.c); if (el && canDrop(id)) drag = { el, id, all: [el], p: e.pointerId, x: e.clientX, y: e.clientY, on: false };
 });
 addEventListener('pointermove', e => {
   if (!drag || e.pointerId !== drag.p) return;
   const { el, id } = drag, [dx, dy] = move(e); if (!el.isConnected) return void (drag = null);
-  if (!drag.on) { if (dy < 8 || dy < Math.abs(dx)) return; drag.on = true; sel = [id]; el.parentNode.querySelectorAll('.up2').forEach(x => x.classList.remove('up2')); el.classList.add('up2', 'fly'); $('gf').innerHTML = foot(M.selfOptions(g, 0), false, false); }
-  el.style.translate = `${dx}px ${-Math.max(0, dy)}px`; el.classList.toggle('out', far(dx, dy));
+  if (!drag.on) { if (dy < 8 || dy < Math.abs(dx)) return; drag.on = true;
+    if (cur === 'bigtwo') { tip = ''; if (!sel.includes(id)) sel = [...sel, id]; el.classList.add('up2'); drag.all = [...el.parentNode.querySelectorAll('.up2')]; drag.bad = B.legal(g, 0, sel); $('gf').innerHTML = footB(); }
+    else { sel = [id]; el.parentNode.querySelectorAll('.up2').forEach(x => x.classList.remove('up2')); el.classList.add('up2'); $('gf').innerHTML = foot(M.selfOptions(g, 0), false, false); }
+    drag.all.forEach(x => x.classList.add('fly'));
+  }
+  for (const x of drag.all) { x.style.translate = `${dx}px ${-Math.max(0, dy)}px`; x.classList.toggle('out', far(dx, dy) && !drag.bad); }
 });
-addEventListener('pointerup', e => { if (!drag || e.pointerId !== drag.p) return; const v = move(e), d = endDrag(); if (d.on && d.el.isConnected && far(...v) && canDrop(d.id)) drop(d.id); });
+addEventListener('pointerup', e => { if (!drag || e.pointerId !== drag.p) return; const v = move(e), live = drag.el.isConnected, d = endDrag(); if (d.on && live && far(...v) && canDrop(d.id)) cur === 'bigtwo' ? ACT.play() : drop(d.id); });
 addEventListener('pointercancel', e => { if (drag?.p === e.pointerId) endDrag(); });
 addEventListener('resize', () => { if (cur && $('gt') && !$('gx').hidden) cur === 'bigtwo' ? drawB() : drawM(false, g.phase === 'claim' && !g.claims?.[0]); });
 window.Games = { init, hub, open, state: () => ({ db, cur, hub: !$('hub').hidden, table: !!$('gt') }), restore: d => { if (d?.db) db = d.db; if (d?.cur) open(d.cur, d.table); else hub(); } };
