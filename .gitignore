@@ -1,0 +1,4 @@
+.DS_Store
+# 改版前留在本機的舊版備份，不進版本庫
+*-before-*
+index-dogs.html

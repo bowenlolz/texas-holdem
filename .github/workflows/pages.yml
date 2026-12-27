@@ -1,0 +1,29 @@
+# 把 poker-offline/ 發布到 GitHub Pages。
+# poker-offline/ 是 offline-src/build.py 在本機產生的（要用 macOS 的 sips），這裡只負責上傳。
+name: 發布網站
+on:
+  push:
+    branches: [main]
+    paths: ['poker-offline/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: poker-offline
+      - id: deployment
+        uses: actions/deploy-pages@v5
